@@ -136,6 +136,6 @@ Seluruh konten disajikan dalam **tiga bahasa (Indonesia, Inggris, dan Mandarin)*
 
 ## 9. Poin Konfirmasi Sebelum Tahap Coding (Open Questions)
 
-1. **Bahasa Bawaan (*Default*):** Bahasa apa yang ditampilkan pertama kali saat pengunjung membuka domain utama (`namakamu.com`)—**Bahasa Indonesia** atau **Bahasa Inggris**?
-2. **Konfigurasi Tombol Produk:** Apakah setiap produk selalu memiliki **dua tombol sekaligus** (*Beli di Toko Online* dan *Pesan via WhatsApp*), atau bersifat **fleksibel per produk** (bisa salah satu atau keduanya)?
-3. **Kesiapan Konten Awal:** Apakah pengembangan kode awal dimulai menggunakan **teks contoh (*placeholder*)**, atau langsung menggunakan data asli dari pemilik website?
+1. **Bahasa Bawaan (*Default*):** Bahasa apa yang ditampilkan pertama kali saat pengunjung membuka domain utama (`namakamu.com`)—**Bahasa Indonesia** atau **Bahasa Inggris**? BAHASA INDONESIA default
+2. **Konfigurasi Tombol Produk:** Apakah setiap produk selalu memiliki **dua tombol sekaligus** (*Beli di Toko Online* dan *Pesan via WhatsApp*), atau bersifat **fleksibel per produk** (bisa salah satu atau keduanya)? untuk produk langsung tanya di whatsapp saja
+3. **Kesiapan Konten Awal:** Apakah pengembangan kode awal dimulai menggunakan **teks contoh (*placeholder*)**, atau langsung menggunakan data asli dari pemilik website? sementara gunakan placeholder dulu. untuk gambar, teks. gunakan dummy data
