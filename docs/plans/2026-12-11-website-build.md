@@ -85,10 +85,13 @@ teks `slate-900` (#0F172A) / `slate-600` (#475569), latar `white` / `slate-50` (
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "vite": "^6.4.6"
   }
 }
 ```
+
+> `vite` dipin ke `^6.4.6` (versi yang dipakai Astro): tanpa ini, npm memasang Vite 8 terbaru untuk peer `@tailwindcss/vite` → dua Vite berbeda → `astro check` error tipe `Plugin` di `astro.config.mjs`.
 
 - [ ] **Step 1.2: Buat `astro.config.mjs`**
 
@@ -797,10 +800,10 @@ import '../styles/global.css';
 npm run build
 # Expected: 3 halaman bahasa + 404:
 ls dist/id/index.html dist/en/index.html dist/zh/index.html dist/404.html
-# Assert konten ID muncul di dist/id (bukan di dist/en):
-grep -c "Jasa & Portofolio" dist/id/index.html     # Expected: 1
-grep -c "Services & Portfolio" dist/en/index.html  # Expected: 1
-grep -c "服务与作品集" dist/zh/index.html            # Expected: 1
+# Assert konten per bahasa (catatan: Astro meng-escape "&" menjadi "&amp;" di HTML output):
+grep -c "Portofolio" dist/id/index.html               # Expected: 1
+grep -c "Services &amp; Portfolio" dist/en/index.html # Expected: 1
+grep -c "服务与作品集" dist/zh/index.html               # Expected: 1
 ```
 
 - [ ] **Step 5.4: Commit**
