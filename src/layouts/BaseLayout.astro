@@ -30,38 +30,38 @@ const absUrl = (path: string) => new URL(path, Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen bg-white font-sans text-slate-900 antialiased">
-    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/95">
+  <body class="min-h-screen bg-ink font-sans text-paper antialiased">
+    <header class="sticky top-0 z-10 border-b border-line bg-ink/90 backdrop-blur">
       <div
         class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3 sm:px-6"
       >
-        <a href="#profil" class="text-base font-semibold">
+        <a href="#profil" class="text-base font-bold tracking-tight">
           {GLOBAL_CONFIG.ownerName}
         </a>
-        <nav class="flex gap-5 text-sm">
-          <a class="py-2 text-slate-600 hover:text-slate-900" href="#profil">
+        <nav class="flex gap-5 font-mono text-xs uppercase tracking-widest">
+          <a class="py-2 text-mute transition-colors hover:text-neon" href="#profil">
             {t.nav.profile}
           </a>
-          <a class="py-2 text-slate-600 hover:text-slate-900" href="#jasa">
+          <a class="py-2 text-mute transition-colors hover:text-neon" href="#jasa">
             {t.nav.services}
           </a>
-          <a class="py-2 text-slate-600 hover:text-slate-900" href="#produk">
+          <a class="py-2 text-mute transition-colors hover:text-neon" href="#produk">
             {t.nav.products}
           </a>
         </nav>
-        <nav class="flex gap-3 text-sm">
+        <nav class="flex gap-3 font-mono text-xs uppercase tracking-widest">
           {LANGS.map((l) => (
             <a
               href={langPath(l)}
               aria-current={l === lang ? 'page' : undefined}
               class={
                 l === lang
-                  ? 'py-2 font-semibold underline'
-                  : 'py-2 text-slate-600 hover:text-slate-900'
+                  ? 'py-2 font-semibold text-neon'
+                  : 'py-2 text-mute transition-colors hover:text-paper'
               }
             >
               {l === 'zh' ? '中文' : l.toUpperCase()}
@@ -73,15 +73,17 @@ const absUrl = (path: string) => new URL(path, Astro.site);
     <main>
       <slot />
     </main>
-    <footer class="border-t border-slate-200 bg-slate-50">
-      <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-10 text-sm text-slate-600 sm:px-6">
+    <footer class="border-t border-line bg-ink">
+      <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-10 text-sm sm:px-6">
         <div>
-          <p class="font-semibold text-slate-900">{GLOBAL_CONFIG.ownerName}</p>
-          <p class="mt-1">{t.footer.summary}</p>
+          <p class="text-base font-bold tracking-tight text-paper">{GLOBAL_CONFIG.ownerName}</p>
+          <p class="mt-1 text-mute">{t.footer.summary}</p>
         </div>
-        <nav class="flex flex-wrap gap-x-6 gap-y-2">
+        <nav
+          class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest"
+        >
           <a
-            class="py-1 hover:text-slate-900"
+            class="py-1 text-mute transition-colors hover:text-neon"
             href={GLOBAL_CONFIG.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -89,18 +91,21 @@ const absUrl = (path: string) => new URL(path, Astro.site);
             {t.footer.linkedin}
           </a>
           <a
-            class="py-1 hover:text-slate-900"
+            class="py-1 text-mute transition-colors hover:text-neon"
             href={`https://wa.me/${GLOBAL_CONFIG.whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
           >
             {t.footer.whatsapp}
           </a>
-          <a class="py-1 hover:text-slate-900" href={`mailto:${GLOBAL_CONFIG.email}`}>
+          <a
+            class="py-1 text-mute transition-colors hover:text-neon"
+            href={`mailto:${GLOBAL_CONFIG.email}`}
+          >
             {t.footer.email}
           </a>
           <a
-            class="py-1 hover:text-slate-900"
+            class="py-1 text-mute transition-colors hover:text-neon"
             href={GLOBAL_CONFIG.onlineStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -108,7 +113,7 @@ const absUrl = (path: string) => new URL(path, Astro.site);
             {t.footer.store}
           </a>
         </nav>
-        <p>{t.footer.rights}</p>
+        <p class="font-mono text-xs text-mute">{t.footer.rights}</p>
       </div>
     </footer>
   </body>

@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #111214;
+  --color-paper: #f5f5f4;
+  --color-mute: #a1a1aa;
+  --color-neon: #2de1c2;
+  --color-line: rgba(255, 255, 255, 0.1);
 }

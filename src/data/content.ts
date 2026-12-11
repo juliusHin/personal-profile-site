@@ -1,14 +1,15 @@
 export type Lang = 'id' | 'en' | 'zh';
 export const LANGS: readonly Lang[] = ['id', 'en', 'zh'];
 
-// shortcut: seluruh nilai di bawah adalah placeholder — pemilik mengganti data asli tanpa ngoding ulang (issue #7)
+// shortcut: foto profil & produk masih placeholder — pemilik mengganti data asli tanpa ngoding ulang (issue #7)
 export const GLOBAL_CONFIG = {
-  ownerName: 'Budi Santoso',
+  ownerName: 'Julius Tanuwijaya',
+  location: 'Tangerang, ID',
   profileImage: '/profile.svg',
-  linkedinUrl: 'https://www.linkedin.com/in/budisantoso',
-  email: 'halo@budisantoso.com',
+  linkedinUrl: 'https://www.linkedin.com/in/juliustanuwijaya',
+  email: 'halo@juliustanuwijaya.com',
   whatsappNumber: '6281234567890',
-  onlineStoreUrl: 'https://shopee.co.id/budisantoso',
+  onlineStoreUrl: 'https://shopee.co.id/juliustanuwijaya',
 };
 
 export interface ServiceItem {
@@ -60,63 +61,70 @@ export interface Content {
 export const CONTENT: Record<Lang, Content> = {
   id: {
     seo: {
-      title: 'Budi Santoso — Profil, Jasa & Produk Terpadu',
+      title: 'Julius Tanuwijaya — AI, Investasi & Wirausaha',
       description:
-        'Profil profesional, layanan, dan katalog produk Budi Santoso dalam satu website. Hubungi via LinkedIn, WhatsApp, atau email.',
+        'Situs resmi Julius Tanuwijaya: solusi kecerdasan artifisial, analitik investasi berbasis data, dan kewirausahaan. Terhubung langsung via LinkedIn, WhatsApp, atau email.',
       ogImage: '/og-cover.jpg',
     },
     nav: { profile: 'Profil', services: 'Jasa & Karya', products: 'Produk' },
     hero: {
-      badge: 'Profil Profesional',
-      headline: 'Budi Santoso — Konsultan Teknologi & Kreator Digital',
+      badge: 'AI · INVESTASI · WIRAUSAHA',
+      headline: 'Membangun solusi AI dan mengelola investasi dengan data.',
       summary:
-        'Profesional dengan pengalaman 8+ tahun di bidang teknologi informasi dan solusi digital. Membantu individu dan bisnis menghadirkan kehadiran digital yang cepat, rapi, dan terpercaya.',
-      linkedinCta: 'Lihat Profil di LinkedIn',
+        'Saya Julius Tanuwijaya — menghabiskan waktu di persimpangan tiga dunia: membangun solusi kecerdasan artifisial, membaca pasar lewat data, dan menjalankan usaha. Bagi saya, keputusan terbaik lahir dari data yang tepat, bukan dari asumsi.',
+      linkedinCta: 'Lihat Profil LinkedIn',
       emailCta: 'Kirim Email',
     },
     servicesSection: {
       title: 'Jasa & Portofolio',
-      subtitle: 'Layanan yang dapat Anda gunakan langsung dengan satu kali klik.',
-      cta: 'Tanya via WhatsApp',
+      subtitle: 'Tiga ranah yang saya kerjakan langsung — satu klik untuk mendiskusikan.',
+      cta: 'Diskusikan via WhatsApp',
       items: [
         {
-          title: 'Pembuatan Website Profesional',
+          title: 'Konsultasi & Pengembangan Solusi AI',
           description:
-            'Website company profile, portofolio, dan landing page yang cepat, responsif, dan siap SEO.',
+            'Perancangan dan implementasi kecerdasan artifisial untuk kebutuhan bisnis: dari analisis data, otomasi proses, hingga integrasi model.',
           waMessage:
-            'Halo, saya tertarik mendiskusikan jasa Pembuatan Website Profesional.',
+            'Halo Julius, saya ingin mendiskusikan layanan Konsultasi & Pengembangan Solusi AI.',
         },
         {
-          title: 'Konsultasi Transformasi Digital',
+          title: 'Analitik Investasi Berbasis Data',
           description:
-            'Pendampingan digitalisasi proses bisnis, pemilihan teknologi, dan optimasi produktivitas.',
+            'Evaluasi peluang investasi dengan pendekatan kuantitatif dan riset data yang disiplin.',
           waMessage:
-            'Halo, saya tertarik mendiskusikan jasa Konsultasi Transformasi Digital.',
+            'Halo Julius, saya ingin mendiskusikan layanan Analitik Investasi Berbasis Data.',
+        },
+        {
+          title: 'Pendampingan Digitalisasi Usaha',
+          description:
+            'Pendampingan usaha kecil menengah dalam adopsi teknologi dan transformasi proses digital.',
+          waMessage:
+            'Halo Julius, saya ingin mendiskusikan layanan Pendampingan Digitalisasi Usaha.',
         },
       ],
     },
     productsSection: {
-      title: 'Katalog Produk',
-      subtitle: 'Produk pilihan — pesan langsung via WhatsApp.',
+      title: 'Produk',
+      subtitle: 'Etalase produk pilihan — tanyakan langsung untuk detail terbaru.',
       waLabel: 'Pesan via WhatsApp',
       items: [
         {
-          name: 'Produk Contoh A',
-          description: 'Deskripsi singkat produk contoh A beserta varian yang tersedia.',
+          name: 'Produk 01',
+          description: 'Detail produk menyusul — tanyakan langsung via WhatsApp.',
           image: '/products/produk-a.svg',
-          waMessage: 'Halo, saya ingin memesan Produk Contoh A.',
+          waMessage: 'Halo Julius, saya ingin bertanya tentang Produk 01.',
         },
         {
-          name: 'Produk Contoh B',
-          description: 'Deskripsi singkat produk contoh B beserta varian yang tersedia.',
+          name: 'Produk 02',
+          description: 'Detail produk menyusul — tanyakan langsung via WhatsApp.',
           image: '/products/produk-b.svg',
-          waMessage: 'Halo, saya ingin memesan Produk Contoh B.',
+          waMessage: 'Halo Julius, saya ingin bertanya tentang Produk 02.',
         },
       ],
     },
     footer: {
-      summary: 'Pusat informasi profil, jasa, dan produk terpadu.',
-      rights: '© 2026 Budi Santoso. Hak cipta dilindungi.',
+      summary: 'Situs satu pintu untuk profil, layanan, dan produk.',
+      rights: '© 2026 Julius Tanuwijaya · Tangerang, ID',
       linkedin: 'LinkedIn',
       whatsapp: 'WhatsApp',
       email: 'Email',
@@ -125,63 +133,70 @@ export const CONTENT: Record<Lang, Content> = {
   },
   en: {
     seo: {
-      title: 'Budi Santoso — Profile, Services & Products',
+      title: 'Julius Tanuwijaya — AI, Investing & Entrepreneurship',
       description:
-        "Budi Santoso's professional profile, services, and product catalog in one place. Reach out via LinkedIn, WhatsApp, or email.",
+        'The official site of Julius Tanuwijaya: AI solutions, data-driven investment analytics, and entrepreneurship. Reach out directly via LinkedIn, WhatsApp, or email.',
       ogImage: '/og-cover.jpg',
     },
     nav: { profile: 'Profile', services: 'Services & Work', products: 'Products' },
     hero: {
-      badge: 'Professional Profile',
-      headline: 'Budi Santoso — Technology Consultant & Digital Creator',
+      badge: 'AI · INVESTING · ENTREPRENEURSHIP',
+      headline: 'Building AI solutions and managing investments with data.',
       summary:
-        'Professional with 8+ years of experience in information technology and digital solutions. I help individuals and businesses build a fast, clean, and trusted digital presence.',
+        'I am Julius Tanuwijaya — working at the intersection of three worlds: building artificial intelligence solutions, reading markets through data, and running a business. I believe the best decisions come from the right data, not assumptions.',
       linkedinCta: 'View LinkedIn Profile',
       emailCta: 'Send Email',
     },
     servicesSection: {
       title: 'Services & Portfolio',
-      subtitle: 'Services you can engage with a single click.',
-      cta: 'Ask via WhatsApp',
+      subtitle: 'Three fields I work in directly — one click to discuss.',
+      cta: 'Discuss via WhatsApp',
       items: [
         {
-          title: 'Professional Website Development',
+          title: 'AI Solution Consulting & Development',
           description:
-            'Company profile, portfolio, and landing page websites — fast, responsive, and SEO-ready.',
+            'Designing and implementing artificial intelligence for business needs: from data analysis and process automation to model integration.',
           waMessage:
-            'Hello, I am interested in discussing the Professional Website Development service.',
+            'Hello Julius, I would like to discuss the AI Solution Consulting & Development service.',
         },
         {
-          title: 'Digital Transformation Consulting',
+          title: 'Data-Driven Investment Analytics',
           description:
-            'Guidance on business process digitization, technology selection, and productivity optimization.',
+            'Evaluating investment opportunities with a quantitative approach and disciplined data research.',
           waMessage:
-            'Hello, I am interested in discussing the Digital Transformation Consulting service.',
+            'Hello Julius, I would like to discuss the Data-Driven Investment Analytics service.',
+        },
+        {
+          title: 'Digitalization Coaching for Businesses',
+          description:
+            'Coaching small and medium businesses in technology adoption and digital process transformation.',
+          waMessage:
+            'Hello Julius, I would like to discuss the Digitalization Coaching for Businesses service.',
         },
       ],
     },
     productsSection: {
-      title: 'Product Catalog',
-      subtitle: 'Selected products — order directly via WhatsApp.',
+      title: 'Products',
+      subtitle: 'A curated product showcase — ask directly for the latest details.',
       waLabel: 'Order via WhatsApp',
       items: [
         {
-          name: 'Sample Product A',
-          description: 'Short description of sample product A and its available variants.',
+          name: 'Product 01',
+          description: 'Product details coming soon — ask directly via WhatsApp.',
           image: '/products/produk-a.svg',
-          waMessage: 'Hello, I would like to order Sample Product A.',
+          waMessage: 'Hello Julius, I would like to ask about Product 01.',
         },
         {
-          name: 'Sample Product B',
-          description: 'Short description of sample product B and its available variants.',
+          name: 'Product 02',
+          description: 'Product details coming soon — ask directly via WhatsApp.',
           image: '/products/produk-b.svg',
-          waMessage: 'Hello, I would like to order Sample Product B.',
+          waMessage: 'Hello Julius, I would like to ask about Product 02.',
         },
       ],
     },
     footer: {
-      summary: 'One hub for my profile, services, and products.',
-      rights: '© 2026 Budi Santoso. All rights reserved.',
+      summary: 'One hub for profile, services, and products.',
+      rights: '© 2026 Julius Tanuwijaya · Tangerang, ID',
       linkedin: 'LinkedIn',
       whatsapp: 'WhatsApp',
       email: 'Email',
@@ -190,59 +205,64 @@ export const CONTENT: Record<Lang, Content> = {
   },
   zh: {
     seo: {
-      title: 'Budi Santoso — 个人简介、服务与产品',
+      title: 'Julius Tanuwijaya — 人工智能、投资与创业',
       description:
-        'Budi Santoso 的专业简介、服务与产品目录，一站式呈现。欢迎通过 LinkedIn、WhatsApp 或电子邮件联系。',
+        'Julius Tanuwijaya 官方网站：人工智能解决方案、数据驱动投资分析与创业。欢迎通过 LinkedIn、WhatsApp 或电子邮件直接联系。',
       ogImage: '/og-cover.jpg',
     },
     nav: { profile: '简介', services: '服务与作品', products: '产品' },
     hero: {
-      badge: '专业简介',
-      headline: 'Budi Santoso — 技术顾问与数字创作者',
+      badge: '人工智能 · 投资 · 创业',
+      headline: '以数据构建人工智能解决方案，管理投资。',
       summary:
-        '拥有八年以上信息技术与数字解决方案经验，帮助个人与企业打造快速、整洁且可信赖的数字形象。',
+        '我是 Julius Tanuwijaya，工作于三个世界的交汇处：构建人工智能解决方案、通过数据解读市场、经营企业。我相信最好的决策来自准确的数据，而非假设。',
       linkedinCta: '查看 LinkedIn 简介',
       emailCta: '发送邮件',
     },
     servicesSection: {
-      title: '服务与作品集',
-      subtitle: '一键即可咨询的精选服务。',
-      cta: '通过 WhatsApp 咨询',
+      title: '服务与作品',
+      subtitle: '三个直接深耕的领域 — 一键即可讨论。',
+      cta: '通过 WhatsApp 讨论',
       items: [
         {
-          title: '专业网站开发',
-          description: '企业官网、作品集与落地页，快速、响应式且对搜索引擎友好。',
-          waMessage: '您好，我想咨询专业网站开发服务。',
+          title: '人工智能解决方案咨询与开发',
+          description: '为企业设计与落地人工智能：从数据分析、流程自动化到模型集成。',
+          waMessage: '您好 Julius，我想咨询人工智能解决方案咨询与开发服务。',
         },
         {
-          title: '数字化转型咨询',
-          description: '业务流程数字化、技术选型与效率优化的全程陪跑。',
-          waMessage: '您好，我想咨询数字化转型咨询服务。',
+          title: '数据驱动投资分析',
+          description: '以量化方法与严谨的数据研究评估投资机会。',
+          waMessage: '您好 Julius，我想咨询数据驱动投资分析服务。',
+        },
+        {
+          title: '企业数字化辅导',
+          description: '辅导中小企业采用技术与数字化流程转型。',
+          waMessage: '您好 Julius，我想咨询企业数字化辅导服务。',
         },
       ],
     },
     productsSection: {
-      title: '产品目录',
-      subtitle: '精选产品 — 直接通过 WhatsApp 订购。',
+      title: '产品',
+      subtitle: '精选产品 — 直接咨询获取最新详情。',
       waLabel: '通过 WhatsApp 订购',
       items: [
         {
-          name: '示例产品 A',
-          description: '示例产品 A 的简介与可选规格。',
+          name: '产品 01',
+          description: '产品详情即将推出 — 欢迎直接通过 WhatsApp 咨询。',
           image: '/products/produk-a.svg',
-          waMessage: '您好，我想订购示例产品 A。',
+          waMessage: '您好 Julius，我想咨询产品 01。',
         },
         {
-          name: '示例产品 B',
-          description: '示例产品 B 的简介与可选规格。',
+          name: '产品 02',
+          description: '产品详情即将推出 — 欢迎直接通过 WhatsApp 咨询。',
           image: '/products/produk-b.svg',
-          waMessage: '您好，我想订购示例产品 B。',
+          waMessage: '您好 Julius，我想咨询产品 02。',
         },
       ],
     },
     footer: {
       summary: '个人简介、服务与产品的一站式中心。',
-      rights: '© 2026 Budi Santoso 版权所有。',
+      rights: '© 2026 Julius Tanuwijaya · 印尼唐格朗',
       linkedin: 'LinkedIn',
       whatsapp: 'WhatsApp',
       email: '邮件',
