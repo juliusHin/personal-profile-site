@@ -846,8 +846,8 @@ ls dist/sitemap-index.xml          # Expected: ada (integrasi sitemap dari Task 
 grep -o 'hreflang' dist/id/index.html | wc -l   # Expected: 4 (id, en, zh, x-default)
 grep -c 'og:image' dist/id/index.html            # Expected: 1
 grep -c 'rel="canonical"' dist/id/index.html    # Expected: 1
-grep -c 'alt=' dist/id/index.html               # Expected: 3 (foto profil + 2 produk)
-grep -c 'wa.me' dist/id/index.html              # Expected: 5 (2 jasa + 2 produk + footer)
+grep -o 'alt=' dist/id/index.html | wc -l       # Expected: 3 (foto profil + 2 produk) — pakai -o|wc -l, HTML build hanya 1 baris
+grep -o 'wa.me' dist/id/index.html | wc -l      # Expected: 5 (2 jasa + 2 produk + footer)
 ```
 
 - [ ] **Step 6.4: Commit & push semua tugas**
