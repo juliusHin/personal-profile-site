@@ -1,0 +1,16 @@
+---
+// shortcut: meta refresh pengalihan sisi klien; saat deploy ganti dengan redirect rule 301 di Cloudflare/Vercel (issue #9)
+const target = '/id/';
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mengalihkan…</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={new URL(target, Astro.site)} />
+  </head>
+  <body>
+    <p><a href={target}>Mengalihkan ke beranda…</a></p>
+  </body>
+</html>
