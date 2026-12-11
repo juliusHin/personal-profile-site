@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+import { GLOBAL_CONFIG, CONTENT, LANGS, type Lang } from '../data/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+const langPath = (l: Lang) => `/${l}/`;
+const absUrl = (path: string) => new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.seo.title}</title>
+    <meta name="description" content={t.seo.description} />
+    <link rel="canonical" href={absUrl(Astro.url.pathname)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={absUrl(langPath(l))} />)}
+    <link rel="alternate" hreflang="x-default" href={absUrl('/id/')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={absUrl(Astro.url.pathname)} />
+    <meta property="og:title" content={t.seo.title} />
+    <meta property="og:description" content={t.seo.description} />
+    <meta property="og:image" content={absUrl(t.seo.ogImage)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen bg-white font-sans text-slate-900 antialiased">
+    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/95">
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3 sm:px-6"
+      >
+        <a href="#profil" class="text-base font-semibold">
+          {GLOBAL_CONFIG.ownerName}
+        </a>
+        <nav class="flex gap-5 text-sm">
+          <a class="py-2 text-slate-600 hover:text-slate-900" href="#profil">
+            {t.nav.profile}
+          </a>
+          <a class="py-2 text-slate-600 hover:text-slate-900" href="#jasa">
+            {t.nav.services}
+          </a>
+          <a class="py-2 text-slate-600 hover:text-slate-900" href="#produk">
+            {t.nav.products}
+          </a>
+        </nav>
+        <nav class="flex gap-3 text-sm">
+          {LANGS.map((l) => (
+            <a
+              href={langPath(l)}
+              aria-current={l === lang ? 'page' : undefined}
+              class={
+                l === lang
+                  ? 'py-2 font-semibold underline'
+                  : 'py-2 text-slate-600 hover:text-slate-900'
+              }
+            >
+              {l === 'zh' ? '中文' : l.toUpperCase()}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="border-t border-slate-200 bg-slate-50">
+      <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-10 text-sm text-slate-600 sm:px-6">
+        <div>
+          <p class="font-semibold text-slate-900">{GLOBAL_CONFIG.ownerName}</p>
+          <p class="mt-1">{t.footer.summary}</p>
+        </div>
+        <nav class="flex flex-wrap gap-x-6 gap-y-2">
+          <a
+            class="py-1 hover:text-slate-900"
+            href={GLOBAL_CONFIG.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.footer.linkedin}
+          </a>
+          <a
+            class="py-1 hover:text-slate-900"
+            href={`https://wa.me/${GLOBAL_CONFIG.whatsappNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.footer.whatsapp}
+          </a>
+          <a class="py-1 hover:text-slate-900" href={`mailto:${GLOBAL_CONFIG.email}`}>
+            {t.footer.email}
+          </a>
+          <a
+            class="py-1 hover:text-slate-900"
+            href={GLOBAL_CONFIG.onlineStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.footer.store}
+          </a>
+        </nav>
+        <p>{t.footer.rights}</p>
+      </div>
+    </footer>
+  </body>
+</html>
