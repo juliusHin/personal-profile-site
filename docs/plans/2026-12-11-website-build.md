@@ -8,10 +8,10 @@
 
 **Tech Stack:** Astro 5, Tailwind CSS 4 (`@tailwindcss/vite`), TypeScript (strict), `@astrojs/sitemap`, Google Fonts (Inter + Noto Sans SC).
 
-**Keputusan terkunci (jawaban PRD §9):**
+**Keputusan terkunci (jawaban PRD §9 — dikonfirmasi langsung oleh pemilik di `PRD.md`):**
 1. Bahasa default: **Indonesia** (root `/` → redirect ke `/id/`).
-2. Tombol produk: **fleksibel per produk** (`storeUrl`/`waMessage` opsional di skema data).
-3. Konten: **placeholder realistis 3 bahasa** — pemilik mengganti via `src/data/content.ts` tanpa ngoding ulang.
+2. Tombol produk: **WhatsApp saja** — kartu produk hanya punya tombol "Pesan via WhatsApp"; tautan Toko Online tetap tersedia di footer (PRD §9 Q2: *"untuk produk langsung tanya di whatsapp saja"*).
+3. Konten: **placeholder dummy 3 bahasa** — pemilik mengganti via `src/data/content.ts` tanpa ngoding ulang.
 4. **Langsung Astro** (tanpa prototype HTML terpisah).
 
 **Mekanisme issue-driven:** setiap tugas di bawah = GitHub issue **#1–#6** (backlog masa depan **#7–#9**, dibiarkan terbuka). Commit tiap tugas menyertakan `Closes #N` sehingga issue tertutup otomatis saat push ke `main`. Permintaan perubahan di masa depan → **buat issue baru dulu** → AI/junior developer mengerjakan dari issue tersebut.
@@ -201,14 +201,12 @@ export interface ServiceItem {
   waMessage: string;
 }
 
-// Tombol fleksibel per produk (PRD §9 Q2): tanpa storeUrl = tanpa tombol toko; tanpa waMessage = tanpa tombol WhatsApp
+// Kartu produk hanya punya tombol WhatsApp (keputusan pemilik, PRD §9 Q2); tautan toko online ada di footer
 export interface ProductItem {
   name: string;
   description: string;
   image: string;
-  storeLabel?: string;
-  storeUrl?: string;
-  waMessage?: string;
+  waMessage: string;
 }
 
 export interface Content {
@@ -230,7 +228,6 @@ export interface Content {
   productsSection: {
     title: string;
     subtitle: string;
-    buyLabel: string;
     waLabel: string;
     items: ProductItem[];
   };
@@ -284,21 +281,18 @@ export const CONTENT: Record<Lang, Content> = {
     },
     productsSection: {
       title: 'Katalog Produk',
-      subtitle: 'Produk pilihan yang tersedia di toko online kami.',
-      buyLabel: 'Beli di Toko Online',
+      subtitle: 'Produk pilihan — pesan langsung via WhatsApp.',
       waLabel: 'Pesan via WhatsApp',
       items: [
         {
           name: 'Produk Contoh A',
           description: 'Deskripsi singkat produk contoh A beserta varian yang tersedia.',
           image: '/products/produk-a.svg',
-          storeLabel: 'Beli di Toko Online',
-          storeUrl: 'https://shopee.co.id/budisantoso',
           waMessage: 'Halo, saya ingin memesan Produk Contoh A.',
         },
         {
           name: 'Produk Contoh B',
-          description: 'Deskripsi singkat produk contoh B — hanya tersedia via WhatsApp.',
+          description: 'Deskripsi singkat produk contoh B beserta varian yang tersedia.',
           image: '/products/produk-b.svg',
           waMessage: 'Halo, saya ingin memesan Produk Contoh B.',
         },
@@ -352,21 +346,18 @@ export const CONTENT: Record<Lang, Content> = {
     },
     productsSection: {
       title: 'Product Catalog',
-      subtitle: 'Selected products available in our online store.',
-      buyLabel: 'Buy at Online Store',
+      subtitle: 'Selected products — order directly via WhatsApp.',
       waLabel: 'Order via WhatsApp',
       items: [
         {
           name: 'Sample Product A',
           description: 'Short description of sample product A and its available variants.',
           image: '/products/produk-a.svg',
-          storeLabel: 'Buy at Online Store',
-          storeUrl: 'https://shopee.co.id/budisantoso',
           waMessage: 'Hello, I would like to order Sample Product A.',
         },
         {
           name: 'Sample Product B',
-          description: 'Short description of sample product B — WhatsApp orders only.',
+          description: 'Short description of sample product B and its available variants.',
           image: '/products/produk-b.svg',
           waMessage: 'Hello, I would like to order Sample Product B.',
         },
@@ -416,21 +407,18 @@ export const CONTENT: Record<Lang, Content> = {
     },
     productsSection: {
       title: '产品目录',
-      subtitle: '在线商店精选产品。',
-      buyLabel: '在线商店购买',
+      subtitle: '精选产品 — 直接通过 WhatsApp 订购。',
       waLabel: '通过 WhatsApp 订购',
       items: [
         {
           name: '示例产品 A',
           description: '示例产品 A 的简介与可选规格。',
           image: '/products/produk-a.svg',
-          storeLabel: '在线商店购买',
-          storeUrl: 'https://shopee.co.id/budisantoso',
           waMessage: '您好，我想订购示例产品 A。',
         },
         {
           name: '示例产品 B',
-          description: '示例产品 B 的简介 — 仅支持 WhatsApp 订购。',
+          description: '示例产品 B 的简介与可选规格。',
           image: '/products/produk-b.svg',
           waMessage: '您好，我想订购示例产品 B。',
         },
@@ -629,7 +617,7 @@ git commit -m "feat: BaseLayout — header sticky, pengalih bahasa, footer, meta
 **Files:**
 - Create: `src/components/PortfolioPage.astro`
 
-- [ ] **Step 4.1: Buat `src/components/PortfolioPage.astro`** (3 bagian: hero "5 detik", kartu jasa dengan pesan WA otomatis per jasa, kartu produk dengan tombol kondisional; tombol min 44px = `min-h-11`)
+- [ ] **Step 4.1: Buat `src/components/PortfolioPage.astro`** (3 bagian: hero "5 detik", kartu jasa dengan pesan WA otomatis per jasa, kartu produk dengan **satu tombol WhatsApp** per PRD §9 Q2; tombol min 44px = `min-h-11`)
 
 ```astro
 ---
@@ -716,28 +704,14 @@ const t = CONTENT[lang];
           <div class="flex flex-1 flex-col p-6">
             <h3 class="font-semibold">{item.name}</h3>
             <p class="mt-2 flex-1 text-slate-600">{item.description}</p>
-            <div class="mt-4 flex flex-wrap gap-3">
-              {item.storeUrl && (
-                <a
-                  href={item.storeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex min-h-11 items-center rounded-xl bg-blue-900 px-5 font-medium text-white hover:bg-blue-800"
-                >
-                  {item.storeLabel ?? t.productsSection.buyLabel}
-                </a>
-              )}
-              {item.waMessage && (
-                <a
-                  href={waLink(item.waMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex min-h-11 items-center rounded-xl border border-emerald-700 px-5 font-medium text-emerald-700 hover:bg-emerald-50"
-                >
-                  {t.productsSection.waLabel}
-                </a>
-              )}
-            </div>
+            <a
+              href={waLink(item.waMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex min-h-11 items-center self-start rounded-xl border border-emerald-700 px-5 font-medium text-emerald-700 hover:bg-emerald-50"
+            >
+              {t.productsSection.waLabel}
+            </a>
           </div>
         </li>
       ))}
@@ -870,7 +844,7 @@ grep -o 'hreflang' dist/id/index.html | wc -l   # Expected: 4 (id, en, zh, x-def
 grep -c 'og:image' dist/id/index.html            # Expected: 1
 grep -c 'rel="canonical"' dist/id/index.html    # Expected: 1
 grep -c 'alt=' dist/id/index.html               # Expected: 3 (foto profil + 2 produk)
-grep -c 'wa.me' dist/id/index.html              # Expected: >= 4 (2 jasa + 1 produk + footer)
+grep -c 'wa.me' dist/id/index.html              # Expected: 5 (2 jasa + 2 produk + footer)
 ```
 
 - [ ] **Step 6.4: Commit & push semua tugas**
@@ -894,6 +868,6 @@ git push origin main   # Semua issue #1–#6 tertutup otomatis
 
 ## Self-Review (writing-plans)
 
-- **Cakupan spec:** F1→Task 5, F2→Task 2/4, F3→Task 4, F4→Task 4 (tombol fleksibel), F5→Task 3, F6→Task 6. NFR-02 (WebP) ditunda ke issue #7 karena foto asli belum ada — tercatat sebagai shortcut. ✓
+- **Cakupan spec:** F1→Task 5, F2→Task 2/4, F3→Task 4, F4→Task 4 (tombol WhatsApp saja per PRD §9 Q2; tautan toko di footer), F5→Task 3, F6→Task 6. NFR-02 (WebP) ditunda ke issue #7 karena foto asli belum ada — tercatat sebagai shortcut. ✓
 - **Placeholder scan:** tidak ada "TBD/TODO"; semua langkah berisi kode/perintah lengkap. ✓
 - **Konsistensi tipe:** `Lang`, `CONTENT`, `waLink`, `langPath`, `absUrl` dipakai konsisten antar Task 2–5. ✓
