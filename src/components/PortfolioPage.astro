@@ -1,0 +1,98 @@
+---
+import { GLOBAL_CONFIG, CONTENT, waLink, type Lang } from '../data/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+---
+<section id="profil" class="bg-white">
+  <div
+    class="mx-auto flex max-w-5xl flex-col items-center gap-8 px-4 py-16 sm:px-6 md:flex-row md:py-20 lg:py-24"
+  >
+    <img
+      src={GLOBAL_CONFIG.profileImage}
+      alt={`${GLOBAL_CONFIG.ownerName} — ${t.hero.headline}`}
+      width="256"
+      height="256"
+      class="size-40 rounded-2xl object-cover md:size-56"
+    />
+    <div class="max-w-xl">
+      <p class="text-sm font-semibold text-blue-900">{t.hero.badge}</p>
+      <h1 class="mt-2 text-3xl font-bold md:text-4xl">{t.hero.headline}</h1>
+      <p class="mt-4 text-slate-600">{t.hero.summary}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={GLOBAL_CONFIG.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center rounded-xl bg-blue-900 px-5 font-medium text-white hover:bg-blue-800"
+        >
+          {t.hero.linkedinCta}
+        </a>
+        <a
+          href={`mailto:${GLOBAL_CONFIG.email}`}
+          class="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-5 font-medium hover:bg-slate-50"
+        >
+          {t.hero.emailCta}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="jasa" class="bg-slate-50">
+  <div class="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:py-24">
+    <h2 class="text-2xl font-bold md:text-3xl">{t.servicesSection.title}</h2>
+    <p class="mt-2 text-slate-600">{t.servicesSection.subtitle}</p>
+    <ul class="mt-8 grid gap-6 md:grid-cols-2">
+      {t.servicesSection.items.map((item) => (
+        <li class="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
+          <h3 class="text-lg font-semibold">{item.title}</h3>
+          <p class="mt-2 flex-1 text-slate-600">{item.description}</p>
+          <a
+            href={waLink(item.waMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex min-h-11 items-center self-start rounded-xl border border-emerald-700 px-5 font-medium text-emerald-700 hover:bg-emerald-50"
+          >
+            {t.servicesSection.cta}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<section id="produk" class="bg-white">
+  <div class="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:py-24">
+    <h2 class="text-2xl font-bold md:text-3xl">{t.productsSection.title}</h2>
+    <p class="mt-2 text-slate-600">{t.productsSection.subtitle}</p>
+    <ul class="mt-8 grid gap-6 md:grid-cols-2">
+      {t.productsSection.items.map((item) => (
+        <li class="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <img
+            src={item.image}
+            alt={item.name}
+            width="800"
+            height="600"
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          />
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="font-semibold">{item.name}</h3>
+            <p class="mt-2 flex-1 text-slate-600">{item.description}</p>
+            <a
+              href={waLink(item.waMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex min-h-11 items-center self-start rounded-xl border border-emerald-700 px-5 font-medium text-emerald-700 hover:bg-emerald-50"
+            >
+              {t.productsSection.waLabel}
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
