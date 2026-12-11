@@ -1,14 +1,15 @@
 export type Lang = 'id' | 'en' | 'zh';
 export const LANGS: readonly Lang[] = ['id', 'en', 'zh'];
 
-// shortcut: foto profil & produk masih placeholder — pemilik mengganti data asli tanpa ngoding ulang (issue #7)
+// shortcut: foto produk & og-cover masih placeholder, domain belum dibeli — sisa data asli menyusul (issue #7)
+// whatsappNumber wajib format internasional tanpa +, spasi, atau minus (format wa.me)
 export const GLOBAL_CONFIG = {
   ownerName: 'Julius Tanuwijaya',
   location: 'Tangerang, ID',
-  profileImage: '/profile.svg',
-  linkedinUrl: 'https://www.linkedin.com/in/juliustanuwijaya',
-  email: 'halo@juliustanuwijaya.com',
-  whatsappNumber: '6281234567890',
+  profileImage: '/photo-profile.webp',
+  linkedinUrl: 'https://www.linkedin.com/in/julius-tanuwijaya/',
+  email: 'julius.tanuwijaya@gmail.com',
+  whatsappNumber: '6287782238049',
   onlineStoreUrl: 'https://shopee.co.id/juliustanuwijaya',
 };
 
