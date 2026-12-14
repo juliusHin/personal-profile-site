@@ -27,9 +27,20 @@ export interface ProductItem {
   waMessage: string;
 }
 
+export interface GuideItem {
+  title: string;
+  detail: string;
+}
+
 export interface Content {
   seo: { title: string; description: string; ogImage: string };
-  nav: { profile: string; services: string; products: string };
+  nav: {
+    profile: string;
+    services: string;
+    investment: string;
+    products: string;
+    themeToggle: string;
+  };
   hero: {
     badge: string;
     headline: string;
@@ -43,11 +54,19 @@ export interface Content {
     cta: string;
     items: ServiceItem[];
   };
+  investmentSection: {
+    title: string;
+    paragraphs: string[];
+    highlights: { label: string; value: string }[];
+    disclaimer: string;
+  };
   productsSection: {
     title: string;
     subtitle: string;
     waLabel: string;
     items: ProductItem[];
+    guideTitle: string;
+    guides: GuideItem[];
   };
   footer: {
     summary: string;
@@ -62,69 +81,111 @@ export interface Content {
 export const CONTENT: Record<Lang, Content> = {
   id: {
     seo: {
-      title: 'Julius Tanuwijaya — AI, Investasi & Wirausaha',
+      title: 'Julius Tanuwijaya — AI Solution Engineer, E-Commerce Operator & Investor',
       description:
-        'Situs resmi Julius Tanuwijaya: solusi kecerdasan artifisial, analitik investasi berbasis data, dan kewirausahaan. Terhubung langsung via LinkedIn, WhatsApp, atau email.',
+        'Profil profesional Julius Tanuwijaya: rekayasa infrastruktur AI & server enterprise, otomasi operasional e-commerce, perspektif investasi IHSG, serta katalog turbin ventilator atap dan perkakas industri.',
       ogImage: '/og-cover.jpg',
     },
-    nav: { profile: 'Profil', services: 'Jasa & Karya', products: 'Produk' },
+    nav: {
+      profile: 'Profil',
+      services: 'Keahlian',
+      investment: 'Investasi',
+      products: 'Produk',
+      themeToggle: 'Mode gelap',
+    },
     hero: {
-      badge: 'AI · INVESTASI · WIRAUSAHA',
-      headline: 'Membangun solusi AI dan mengelola investasi dengan data.',
+      badge: 'Profil & Latar Belakang',
+      headline: 'AI Solution Engineer, Operator E-Commerce & Investor Pasar Modal.',
       summary:
-        'Saya Julius Tanuwijaya — menghabiskan waktu di persimpangan tiga dunia: membangun solusi kecerdasan artifisial, membaca pasar lewat data, dan menjalankan usaha. Bagi saya, keputusan terbaik lahir dari data yang tepat, bukan dari asumsi.',
-      linkedinCta: 'Lihat Profil LinkedIn',
-      emailCta: 'Kirim Email',
+        'Sehari-hari saya bekerja di persimpangan antara infrastruktur teknologi dan operasional bisnis. Di PT Epsindo Prima Solusi, saya merancang arsitektur server, storage, dan klaster GPU enterprise agar sesuai dengan kebutuhan teknis maupun anggaran klien. Di luar pekerjaan korporat, saya membangun SamYong Store dengan pendekatan otomasi alur kerja, memasok perlengkapan industri, serta melakukan riset fundamental pada ekonomi makro dan pasar saham Indonesia (IHSG).',
+      linkedinCta: 'Lihat Profil Lengkap di LinkedIn',
+      emailCta: 'Hubungi via Email',
     },
     servicesSection: {
-      title: 'Jasa & Portofolio',
-      subtitle: 'Tiga ranah yang saya kerjakan langsung — satu klik untuk mendiskusikan.',
-      cta: 'Diskusikan via WhatsApp',
+      title: 'Keahlian & Layanan',
+      subtitle:
+        'Pengalaman praktis dalam perencanaan infrastruktur IT, otomasi operasional, dan pengembangan sistem.',
+      cta: 'Diskusi via WhatsApp',
       items: [
         {
-          title: 'Konsultasi & Pengembangan Solusi AI',
+          title: 'Perencanaan & Sizing Infrastruktur AI Enterprise',
           description:
-            'Perancangan dan implementasi kecerdasan artifisial untuk kebutuhan bisnis: dari analisis data, otomasi proses, hingga integrasi model.',
+            'Penyusunan spesifikasi teknis dan Bill of Materials (BOM) untuk server, storage, jaringan, serta komputasi GPU (NVIDIA DGX, HPE, Dell) agar selaras dengan beban kerja dan anggaran.',
           waMessage:
-            'Halo Julius, saya ingin mendiskusikan layanan Konsultasi & Pengembangan Solusi AI.',
+            'Halo Julius, saya ingin berdiskusi mengenai perencanaan infrastruktur server / AI.',
         },
         {
-          title: 'Analitik Investasi Berbasis Data',
+          title: 'Otomasi Alur Kerja & Operasional E-Commerce',
           description:
-            'Evaluasi peluang investasi dengan pendekatan kuantitatif dan riset data yang disiplin.',
+            'Pengelolaan toko multi-platform (Shopee, Tokopedia, TikTok Shop, Lazada) yang terintegrasi dengan otomasi pesanan (n8n, Desty) serta evaluasi margin berbasis data.',
           waMessage:
-            'Halo Julius, saya ingin mendiskusikan layanan Analitik Investasi Berbasis Data.',
+            'Halo Julius, saya tertarik berdiskusi seputar otomasi operasional e-commerce.',
         },
         {
-          title: 'Pendampingan Digitalisasi Usaha',
+          title: 'Pengembangan Backend & Aplikasi Web',
           description:
-            'Pendampingan usaha kecil menengah dalam adopsi teknologi dan transformasi proses digital.',
-          waMessage:
-            'Halo Julius, saya ingin mendiskusikan layanan Pendampingan Digitalisasi Usaha.',
+            'Fondasi rekayasa perangkat lunak mencakup pengembangan API pelaporan dan aplikasi web modern yang cepat, terstruktur, dan ramah mesin pencari (SEO).',
+          waMessage: 'Halo Julius, saya ingin berkonsultasi mengenai pengembangan sistem/website.',
         },
       ],
     },
+    investmentSection: {
+      title: 'Kacamata Investor: Ekonomi Makro & Pasar Saham Indonesia',
+      paragraphs: [
+        'Saya memandang berita global, kebijakan suku bunga, dan dinamika industri bukan sekadar informasi harian, melainkan bagian dari siklus bisnis jangka panjang. Fokus riset saya tertuju pada perkembangan ekonomi Indonesia dan emiten di Bursa Efek Indonesia (IHSG)—terutama perusahaan dengan fundamental sehat dan tata kelola yang berkomitmen menciptakan nilai bagi investor ritel.',
+        'Perjalanan berinvestasi mengajarkan bahwa kesabaran dan disiplin membaca laporan keuangan jauh lebih menentukan daripada kecepatan bereaksi. Melalui pendekatan tersebut, beberapa emiten pilihan berhasil tumbuh menjadi multibagger dan mendorong pertumbuhan portofolio pribadi saya hingga lebih dari +230%. Bagian ini saya tulis sebagai catatan perjalanan dan ruang bertukar pandangan sesama pemerhati pasar.',
+      ],
+      highlights: [
+        { label: 'Fokus Riset', value: 'Ekonomi Makro & Emiten IHSG' },
+        { label: 'Prinsip Seleksi', value: 'Fundamental & Ramah Investor Ritel' },
+        { label: 'Pertumbuhan Portofolio', value: '+230% (Didukung Saham Multibagger)' },
+      ],
+      disclaimer: 'Catatan pribadi, bukan rekomendasi atau nasihat investasi.',
+    },
     productsSection: {
-      title: 'Produk',
-      subtitle: 'Etalase produk pilihan — tanyakan langsung untuk detail terbaru.',
-      waLabel: 'Pesan via WhatsApp',
+      title: 'Katalog Produk Industri',
+      subtitle:
+        'Perlengkapan sirkulasi udara bangunan dan perkakas kerja dengan panduan pemilihan spesifikasi yang jelas.',
+      waLabel: 'Konsultasi via WhatsApp',
       items: [
         {
-          name: 'Produk 01',
-          description: 'Detail produk menyusul — tanyakan langsung via WhatsApp.',
+          name: 'Turbin Ventilator Atap (Roof Turbine Ventilator)',
+          description:
+            'Solusi sirkulasi udara otomatis untuk atap rumah, gudang, bengkel, maupun ruang produksi tanpa konsumsi listrik 24 jam. Bekerja memanfaatkan angin alami dan tekanan udara panas ruangan untuk mengurangi hawa pengap dan kelembapan.',
           image: '/products/produk-a.svg',
-          waMessage: 'Halo Julius, saya ingin bertanya tentang Produk 01.',
+          waMessage:
+            'Halo Julius, saya ingin konsultasi ukuran Turbin Ventilator Atap untuk ruangan saya.',
         },
         {
-          name: 'Produk 02',
-          description: 'Detail produk menyusul — tanyakan langsung via WhatsApp.',
+          name: 'Perkakas Teknik & Industri (Workshop Tools)',
+          description:
+            'Pilihan perkakas tangan dan perlengkapan kerja untuk kebutuhan bengkel, teknisi lapangan, maupun perawatan mandiri di rumah. Dipilih berdasarkan ketahanan material, presisi ukuran, dan kenyamanan pakai.',
           image: '/products/produk-b.svg',
-          waMessage: 'Halo Julius, saya ingin bertanya tentang Produk 02.',
+          waMessage:
+            'Halo Julius, saya ingin menanyakan spesifikasi perkakas / tools yang tersedia.',
+        },
+      ],
+      guideTitle: 'Panduan Singkat Sebelum Membeli',
+      guides: [
+        {
+          title: '1. Menentukan Ukuran Turbin Ventilator Atap',
+          detail:
+            'Sesuaikan diameter leher turbin (misalnya 14", 16", atau 24") dengan volume ruangan dan tingkat panas atap. Untuk gudang luas atau atap metal rendah, pemasangan beberapa unit berukuran sedang lebih merata daripada satu unit besar.',
+        },
+        {
+          title: '2. Operasional Tanpa Listrik & Pemasangan Anti-Rembes',
+          detail:
+            'Turbin ventilator menggunakan bearing tertutup tahan cuaca sehingga berputar otomatis tanpa biaya listrik. Pastikan dudukan (flashing) terpasang rapat mengikuti kemiringan atap agar bebas rembesan hujan.',
+        },
+        {
+          title: '3. Memilih Perkakas Sesuai Beban Kerja',
+          detail:
+            'Untuk pemakaian rutin di bengkel atau proyek, utamakan perkakas berbahan Chrome Vanadium (Cr-V) atau baja karbon dengan proses pengerasan (heat-treated) agar kunci tidak mudah aus atau merusak kepala baut.',
         },
       ],
     },
     footer: {
-      summary: 'Situs satu pintu untuk profil, layanan, dan produk.',
+      summary: 'AI Infrastructure, E-Commerce Operations, Equity Research & Industrial Supply',
       rights: '© 2026 Julius Tanuwijaya · Tangerang, ID',
       linkedin: 'LinkedIn',
       whatsapp: 'WhatsApp',
@@ -134,69 +195,110 @@ export const CONTENT: Record<Lang, Content> = {
   },
   en: {
     seo: {
-      title: 'Julius Tanuwijaya — AI, Investing & Entrepreneurship',
+      title: 'Julius Tanuwijaya — AI Solution Engineer, E-Commerce Operator & Investor',
       description:
-        'The official site of Julius Tanuwijaya: AI solutions, data-driven investment analytics, and entrepreneurship. Reach out directly via LinkedIn, WhatsApp, or email.',
+        'Official profile of Julius Tanuwijaya: enterprise AI & server infrastructure sizing, omnichannel e-commerce automation, IDX/IHSG investment perspective, and industrial hardware catalog.',
       ogImage: '/og-cover.jpg',
     },
-    nav: { profile: 'Profile', services: 'Services & Work', products: 'Products' },
+    nav: {
+      profile: 'Profile',
+      services: 'Capabilities',
+      investment: 'Investing',
+      products: 'Products',
+      themeToggle: 'Dark mode',
+    },
     hero: {
-      badge: 'AI · INVESTING · ENTREPRENEURSHIP',
-      headline: 'Building AI solutions and managing investments with data.',
+      badge: 'Profile & Background',
+      headline: 'AI Solution Engineer, E-Commerce Operator & Equity Investor.',
       summary:
-        'I am Julius Tanuwijaya — working at the intersection of three worlds: building artificial intelligence solutions, reading markets through data, and running a business. I believe the best decisions come from the right data, not assumptions.',
-      linkedinCta: 'View LinkedIn Profile',
-      emailCta: 'Send Email',
+        'My work sits at the intersection of enterprise IT infrastructure and practical business operations. At PT Epsindo Prima Solusi, I design server, storage, and GPU cluster architectures tailored to technical workloads and commercial budgets. Outside corporate engineering, I run SamYong Store using workflow automation, supply industrial hardware, and research macroeconomics alongside Indonesian public equities (IDX/IHSG).',
+      linkedinCta: 'View Full Profile on LinkedIn',
+      emailCta: 'Send an Email',
     },
     servicesSection: {
-      title: 'Services & Portfolio',
-      subtitle: 'Three fields I work in directly — one click to discuss.',
-      cta: 'Discuss via WhatsApp',
+      title: 'Capabilities & Services',
+      subtitle:
+        'Hands-on experience across enterprise infrastructure planning, e-commerce automation, and software systems.',
+      cta: 'Chat on WhatsApp',
       items: [
         {
-          title: 'AI Solution Consulting & Development',
+          title: 'Enterprise AI Infrastructure Sizing & Proposals',
           description:
-            'Designing and implementing artificial intelligence for business needs: from data analysis and process automation to model integration.',
+            'Technical architecture and Bill of Materials (BOM) preparation for enterprise servers, storage, networking, and GPU systems (NVIDIA DGX, HPE, Dell)—translating workload requirements into cost-effective solutions.',
           waMessage:
-            'Hello Julius, I would like to discuss the AI Solution Consulting & Development service.',
+            'Hi Julius, I would like to discuss enterprise server / AI infrastructure planning.',
         },
         {
-          title: 'Data-Driven Investment Analytics',
+          title: 'Omnichannel E-Commerce & Workflow Automation',
           description:
-            'Evaluating investment opportunities with a quantitative approach and disciplined data research.',
-          waMessage:
-            'Hello Julius, I would like to discuss the Data-Driven Investment Analytics service.',
+            'End-to-end store operations across Shopee, Tokopedia, TikTok Shop, and Lazada—integrating order workflows (n8n, Desty), inventory control, and data-driven margin optimization.',
+          waMessage: 'Hi Julius, I would like to inquire about e-commerce workflow automation.',
         },
         {
-          title: 'Digitalization Coaching for Businesses',
+          title: 'Backend & Web Application Engineering',
           description:
-            'Coaching small and medium businesses in technology adoption and digital process transformation.',
-          waMessage:
-            'Hello Julius, I would like to discuss the Digitalization Coaching for Businesses service.',
+            'Software engineering background spanning reporting APIs and fast, SEO-ready modern web applications built for clarity and maintainability.',
+          waMessage: 'Hi Julius, I would like to discuss a web or software project.',
         },
       ],
     },
+    investmentSection: {
+      title: 'Investor Perspective: Macroeconomics & Indonesian Equities',
+      paragraphs: [
+        'I follow global economic shifts, interest rate cycles, and industry trends through the lens of a long-term business owner. My research focuses on Indonesia’s economic trajectory and companies listed on the Indonesia Stock Exchange (IDX/IHSG)—specifically businesses with sound fundamentals and governance aligned with retail shareholders.',
+        'Investing has reinforced a simple conviction: patience and disciplined fundamental research matter far more than reacting to daily market noise. Staying patient with high-conviction picks has resulted in several multibagger holdings, driving my personal portfolio return to over +230%. This section serves as a personal reflection and an open space to connect with fellow market observers.',
+      ],
+      highlights: [
+        { label: 'Research Focus', value: 'Macroeconomics & IDX/IHSG Equities' },
+        { label: 'Selection Principle', value: 'Fundamentals & Retail Shareholder Alignment' },
+        { label: 'Portfolio Growth', value: '+230% (Driven by Multibagger Holdings)' },
+      ],
+      disclaimer: 'A personal record — not investment advice or a recommendation.',
+    },
     productsSection: {
-      title: 'Products',
-      subtitle: 'A curated product showcase — ask directly for the latest details.',
-      waLabel: 'Order via WhatsApp',
+      title: 'Industrial Product Catalog',
+      subtitle:
+        'Zero-electricity roof ventilation and workshop hardware backed by practical sizing and specification guidance.',
+      waLabel: 'Consult on WhatsApp',
       items: [
         {
-          name: 'Product 01',
-          description: 'Product details coming soon — ask directly via WhatsApp.',
+          name: 'Roof Turbine Ventilator',
+          description:
+            'Passive, zero-electricity roof ventilation for homes, warehouses, workshops, and production facilities. Driven by natural wind and indoor thermal pressure to exhaust trapped heat and humidity continuously.',
           image: '/products/produk-a.svg',
-          waMessage: 'Hello Julius, I would like to ask about Product 01.',
+          waMessage:
+            'Hi Julius, I would like advice on sizing a Roof Turbine Ventilator for my building.',
         },
         {
-          name: 'Product 02',
-          description: 'Product details coming soon — ask directly via WhatsApp.',
+          name: 'Workshop & Industrial Hand Tools',
+          description:
+            'Reliable hand tools and hardware built for automotive workshops, field technicians, and serious home maintenance—selected for material durability, dimensional accuracy, and long-term usability.',
           image: '/products/produk-b.svg',
-          waMessage: 'Hello Julius, I would like to ask about Product 02.',
+          waMessage:
+            'Hi Julius, I would like to ask about available industrial and workshop tools.',
+        },
+      ],
+      guideTitle: 'Quick Buyer’s Guide',
+      guides: [
+        {
+          title: '1. Sizing Your Roof Turbine Ventilator',
+          detail:
+            'Match the throat diameter (e.g., 14", 16", or 24") to your building volume and roof heat load. For wide warehouses or low-pitched metal roofs, installing multiple medium units distributes airflow more evenly than a single oversized unit.',
+        },
+        {
+          title: '2. Zero Power & Weather-Sealed Bearings',
+          detail:
+            'Turbine ventilators rely on enclosed bearings engineered for continuous outdoor rotation without electricity. Proper flashing installation aligned with your roof slope ensures leak-free performance during heavy rain.',
+        },
+        {
+          title: '3. Choosing Tools for Daily Duty',
+          detail:
+            'For frequent workshop or site use, prioritize heat-treated Chrome Vanadium (Cr-V) or hardened carbon steel tools to prevent rounding fasteners under high torque.',
         },
       ],
     },
     footer: {
-      summary: 'One hub for profile, services, and products.',
+      summary: 'AI Infrastructure, E-Commerce Operations, Equity Research & Industrial Supply',
       rights: '© 2026 Julius Tanuwijaya · Tangerang, ID',
       linkedin: 'LinkedIn',
       whatsapp: 'WhatsApp',
@@ -206,63 +308,105 @@ export const CONTENT: Record<Lang, Content> = {
   },
   zh: {
     seo: {
-      title: 'Julius Tanuwijaya — 人工智能、投资与创业',
+      title: 'Julius Tanuwijaya — AI 解决方案工程师、全渠道电商运营者与股票投资者',
       description:
-        'Julius Tanuwijaya 官方网站：人工智能解决方案、数据驱动投资分析与创业。欢迎通过 LinkedIn、WhatsApp 或电子邮件直接联系。',
+        'Julius Tanuwijaya 个人主页：企业级 AI 服务器与算力架构规划、全渠道电商自动化运营、印尼股市（IHSG）投资观察，以及屋顶无动力涡轮通风器与工业五金工具目录。',
       ogImage: '/og-cover.jpg',
     },
-    nav: { profile: '简介', services: '服务与作品', products: '产品' },
+    nav: {
+      profile: '简介',
+      services: '能力与服务',
+      investment: '投资视角',
+      products: '产品目录',
+      themeToggle: '深色模式',
+    },
     hero: {
-      badge: '人工智能 · 投资 · 创业',
-      headline: '以数据构建人工智能解决方案，管理投资。',
+      badge: '个人简介与背景',
+      headline: 'AI 解决方案工程师、全渠道电商运营者与股票投资者。',
       summary:
-        '我是 Julius Tanuwijaya，工作于三个世界的交汇处：构建人工智能解决方案、通过数据解读市场、经营企业。我相信最好的决策来自准确的数据，而非假设。',
-      linkedinCta: '查看 LinkedIn 简介',
-      emailCta: '发送邮件',
+        '我的日常工作专注于企业级 IT 基础设施与实际商业运营的结合。目前在 PT Epsindo Prima Solusi 担任 AI 解决方案工程师，负责为企业客户规划服务器、存储及 GPU 算力集群方案，平衡技术性能与预算成本。在企业工作之外，我通过工作流自动化运营 SamYong Store 电商业务，供应工业五金与通风设备，并以长期价值投资者的视角持续研究全球宏观经济与印尼股票市场（IHSG）。',
+      linkedinCta: '前往领英（LinkedIn）查看完整履历',
+      emailCta: '发送电子邮件',
     },
     servicesSection: {
-      title: '服务与作品',
-      subtitle: '三个直接深耕的领域 — 一键即可讨论。',
-      cta: '通过 WhatsApp 讨论',
+      title: '专业能力与服务',
+      subtitle: '涵盖企业级算力基础设施规划、电商自动化运营与软件系统开发的实战经验。',
+      cta: '通过 WhatsApp 沟通',
       items: [
         {
-          title: '人工智能解决方案咨询与开发',
-          description: '为企业设计与落地人工智能：从数据分析、流程自动化到模型集成。',
-          waMessage: '您好 Julius，我想咨询人工智能解决方案咨询与开发服务。',
+          title: '企业级 AI 基础设施规划与配置（BOM）',
+          description:
+            '针对服务器、存储、网络及 GPU 计算平台（NVIDIA DGX、HPE、Dell）提供架构设计与物料清单（BOM）核算，帮助企业将业务需求转化为高效、可落地的技术方案。',
+          waMessage: '您好 Julius，我想咨询关于企业服务器或 AI 算力基础设施的配置规划。',
         },
         {
-          title: '数据驱动投资分析',
-          description: '以量化方法与严谨的数据研究评估投资机会。',
-          waMessage: '您好 Julius，我想咨询数据驱动投资分析服务。',
+          title: '全渠道电商运营与工作流自动化',
+          description:
+            '统筹 Shopee、Tokopedia、TikTok Shop 与 Lazada 多平台店铺运营，结合自动化工具（n8n、Desty）优化订单流程，并通过数据分析持续改善利润率与定价策略。',
+          waMessage: '您好 Julius，我想咨询关于全渠道电商运营与自动化流程的经验。',
         },
         {
-          title: '企业数字化辅导',
-          description: '辅导中小企业采用技术与数字化流程转型。',
-          waMessage: '您好 Julius，我想咨询企业数字化辅导服务。',
+          title: '后端与现代网页应用开发',
+          description:
+            '具备企业级后端接口与 Web 应用开发基础，以及轻量化、注重搜索引擎优化（SEO）的现代网站架构能力。',
+          waMessage: '您好 Julius，我想咨询关于网站或系统开发的相关合作。',
         },
       ],
     },
+    investmentSection: {
+      title: '投资者视角：宏观经济与印尼股票市场（IHSG）',
+      paragraphs: [
+        '我习惯以长期企业经营者的视角观察全球经济走势、利率周期与产业变化。我的研究重点聚焦于印尼宏观经济发展以及印尼证券交易所（IHSG）上市企业——尤其是基本面扎实、公司治理规范且真正重视散户投资者长期回报的优质公司。',
+        '多年的市场实践让我深信：在投资中，耐心与严谨的基本面研究远比追逐短期波动更有价值。凭借对高确定性标的的长期持有，多只持仓成长为翻倍牛股（Multibagger），推动我的个人投资组合累计实现超过 +230% 的增长。本栏目旨在记录投资思考，也欢迎志同道合的投资者交流探讨。',
+      ],
+      highlights: [
+        { label: '研究方向', value: '印尼宏观经济与 IHSG 优质企业' },
+        { label: '选股原则', value: '稳健基本面与散户股东利益一致' },
+        { label: '组合表现', value: '+230% 累计增长（多只翻倍股驱动）' },
+      ],
+      disclaimer: '个人记录，不构成任何投资建议。',
+    },
     productsSection: {
-      title: '产品',
-      subtitle: '精选产品 — 直接咨询获取最新详情。',
-      waLabel: '通过 WhatsApp 订购',
+      title: '工业产品目录',
+      subtitle: '专注建筑自然通风设备与耐用五金工具，提供清晰的规格选型指导。',
+      waLabel: '通过 WhatsApp 咨询',
       items: [
         {
-          name: '产品 01',
-          description: '产品详情即将推出 — 欢迎直接通过 WhatsApp 咨询。',
+          name: '屋顶无动力涡轮通风器（Roof Turbine Ventilator）',
+          description:
+            '适用于厂房、仓库、汽修车间及住宅屋顶的全天候无动力通风设备。依靠自然风力与室内外温差热压自动旋转，无需消耗任何电力即可持续排出闷热空气与湿气。',
           image: '/products/produk-a.svg',
-          waMessage: '您好 Julius，我想咨询产品 01。',
+          waMessage: '您好 Julius，我想咨询厂房或屋顶安装无动力涡轮通风器的尺寸选型。',
         },
         {
-          name: '产品 02',
-          description: '产品详情即将推出 — 欢迎直接通过 WhatsApp 咨询。',
+          name: '工业与维修五金工具（Workshop & Industrial Tools）',
+          description:
+            '面向维修车间、现场工程师及家庭深度维护的手动工具与五金配件。严选高强度材质与精准公差，确保长期高负荷使用下的耐用性与安全性。',
           image: '/products/produk-b.svg',
-          waMessage: '您好 Julius，我想咨询产品 02。',
+          waMessage: '您好 Julius，我想咨询目前在售的工业及维修五金工具规格。',
+        },
+      ],
+      guideTitle: '采购前实用指南',
+      guides: [
+        {
+          title: '1. 如何选择合适的屋顶涡轮通风器尺寸',
+          detail:
+            '需根据建筑空间体积与屋顶吸热程度选择喉管直径（如 14 英寸、16 英寸或 24 英寸）。对于面积较大的仓库或低坡度彩钢瓦屋顶，均匀安装多台适中尺寸的通风器，排热效果通常优于单台超大尺寸设备。',
+        },
+        {
+          title: '2. 零电费运行与防雨安装要点',
+          detail:
+            '涡轮通风器采用全封闭防尘防水轴承，无需用电且日常维护成本极低。安装时需确保底座防雨板（Flashing）与屋面坡度紧密贴合，以杜绝雨季渗水隐患。',
+        },
+        {
+          title: '3. 按使用强度挑选五金工具',
+          detail:
+            '若用于高频维修或工程作业，建议优先选择经过热处理工艺的铬钒钢（Cr-V）或高碳钢工具，以防高扭矩作业时出现滑牙或变形。',
         },
       ],
     },
     footer: {
-      summary: '个人简介、服务与产品的一站式中心。',
+      summary: 'AI 基础设施 · 全渠道电商运营 · 股票研究 · 工业五金供应',
       rights: '© 2026 Julius Tanuwijaya · 印尼唐格朗',
       linkedin: 'LinkedIn',
       whatsapp: 'WhatsApp',

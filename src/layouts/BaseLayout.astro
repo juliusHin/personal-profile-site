@@ -16,6 +16,16 @@ const absUrl = (path: string) => new URL(path, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        let t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        try {
+          const s = localStorage.getItem('theme');
+          if (s === 'light' || s === 'dark') t = s;
+        } catch {}
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <title>{t.seo.title}</title>
     <meta name="description" content={t.seo.description} />
     <link rel="canonical" href={absUrl(Astro.url.pathname)} />
@@ -35,39 +45,81 @@ const absUrl = (path: string) => new URL(path, Astro.site);
     />
   </head>
   <body class="min-h-screen bg-ink font-sans text-paper antialiased">
-    <header class="sticky top-0 z-10 border-b border-line bg-ink/90 backdrop-blur">
+    <header class="top-0 z-10 border-b border-line bg-ink/90 backdrop-blur md:sticky">
       <div
         class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3 sm:px-6"
       >
         <a href="#profil" class="text-base font-bold tracking-tight">
           {GLOBAL_CONFIG.ownerName}
         </a>
-        <nav class="flex gap-5 font-mono text-xs uppercase tracking-widest">
+        <nav class="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs uppercase tracking-widest">
           <a class="py-2 text-mute transition-colors hover:text-neon" href="#profil">
             {t.nav.profile}
           </a>
           <a class="py-2 text-mute transition-colors hover:text-neon" href="#jasa">
             {t.nav.services}
           </a>
+          <a class="py-2 text-mute transition-colors hover:text-neon" href="#investasi">
+            {t.nav.investment}
+          </a>
           <a class="py-2 text-mute transition-colors hover:text-neon" href="#produk">
             {t.nav.products}
           </a>
         </nav>
-        <nav class="flex gap-3 font-mono text-xs uppercase tracking-widest">
-          {LANGS.map((l) => (
-            <a
-              href={langPath(l)}
-              aria-current={l === lang ? 'page' : undefined}
-              class={
-                l === lang
-                  ? 'py-2 font-semibold text-neon'
-                  : 'py-2 text-mute transition-colors hover:text-paper'
-              }
+        <div class="flex items-center gap-3">
+          <nav class="flex gap-3 font-mono text-xs uppercase tracking-widest">
+            {LANGS.map((l) => (
+              <a
+                href={langPath(l)}
+                aria-current={l === lang ? 'page' : undefined}
+                class={
+                  l === lang
+                    ? 'py-2 font-semibold text-neon'
+                    : 'py-2 text-mute transition-colors hover:text-paper'
+                }
+              >
+                {l === 'zh' ? '中文' : l.toUpperCase()}
+              </a>
+            ))}
+          </nav>
+          <button
+            type="button"
+            id="theme-toggle"
+            aria-pressed="false"
+            aria-label={t.nav.themeToggle}
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-line text-mute transition-colors hover:border-neon/60 hover:text-neon focus-visible:outline-2 focus-visible:outline-neon"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-4 dark:hidden"
+              aria-hidden="true"
             >
-              {l === 'zh' ? '中文' : l.toUpperCase()}
-            </a>
-          ))}
-        </nav>
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="hidden size-4 dark:block"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
     <main>
@@ -116,5 +168,21 @@ const absUrl = (path: string) => new URL(path, Astro.site);
         <p class="font-mono text-xs text-mute">{t.footer.rights}</p>
       </div>
     </footer>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const btn = document.getElementById('theme-toggle');
+        const sync = () =>
+          btn.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+        btn.onclick = () => {
+          root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem('theme', root.dataset.theme);
+          } catch {}
+          sync();
+        };
+        sync();
+      })();
+    </script>
   </body>
 </html>

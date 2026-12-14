@@ -7,6 +7,16 @@ import '../styles/global.css';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>404 — Halaman tidak ditemukan</title>
+    <script is:inline>
+      (() => {
+        let t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        try {
+          const s = localStorage.getItem('theme');
+          if (s === 'light' || s === 'dark') t = s;
+        } catch {}
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
   </head>
   <body class="flex min-h-screen items-center justify-center bg-ink font-sans text-paper antialiased">
     <main class="px-4 text-center">
@@ -15,7 +25,7 @@ import '../styles/global.css';
       <p class="mt-2 text-mute">Page not found · 页面未找到</p>
       <a
         href="/id/"
-        class="mt-8 inline-flex min-h-11 items-center rounded-xl bg-neon px-6 font-semibold text-ink transition-colors hover:bg-[#5cebd3] focus-visible:outline-2 focus-visible:outline-neon"
+        class="mt-8 inline-flex min-h-11 items-center rounded-xl bg-neon px-6 font-semibold text-ink transition-colors hover:bg-neon-hover focus-visible:outline-2 focus-visible:outline-neon"
       >
         Kembali ke Beranda
       </a>

@@ -1,12 +1,32 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --font-sans: "Space Grotesk", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Nama token = peran (warisan tema gelap): ink = latar, paper = teks. Jangan pakai warna Tailwind bawaan di komponen. */
   --color-ink: #0a0a0a;
   --color-ink-2: #111214;
   --color-paper: #f5f5f4;
   --color-mute: #a1a1aa;
   --color-neon: #2de1c2;
+  --color-neon-hover: #5cebd3;
   --color-line: rgba(255, 255, 255, 0.1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* shortcut: tanpa JavaScript tema selalu gelap (tidak ada fallback prefers-color-scheme), tambahkan blok @media jika pengunjung JS-off penting */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #ffffff;
+  --color-ink-2: #f8fafc;
+  --color-paper: #0f172a;
+  --color-mute: #475569;
+  --color-neon: #0f766e;
+  --color-neon-hover: #115e59;
+  --color-line: rgba(15, 23, 42, 0.12);
 }

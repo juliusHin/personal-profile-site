@@ -31,7 +31,7 @@ const nameTail = nameWords.at(-1) ?? '';
             href={GLOBAL_CONFIG.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center rounded-xl bg-neon px-6 font-semibold text-ink transition-colors hover:bg-[#5cebd3] focus-visible:outline-2 focus-visible:outline-neon"
+            class="inline-flex min-h-11 items-center rounded-xl bg-neon px-6 font-semibold text-ink transition-colors hover:bg-neon-hover focus-visible:outline-2 focus-visible:outline-neon"
           >
             {t.hero.linkedinCta}
           </a>
@@ -95,10 +95,35 @@ const nameTail = nameWords.at(-1) ?? '';
   </div>
 </section>
 
-<section id="produk" class="bg-ink">
+<section id="investasi" class="bg-ink">
   <div class="mx-auto max-w-5xl px-4 py-20 sm:px-6 md:py-28">
     <div class="border-t border-line pt-8">
       <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-neon">03</p>
+      <h2 class="mt-3 text-3xl font-bold tracking-tight text-paper md:text-5xl">
+        {t.investmentSection.title}
+      </h2>
+    </div>
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      {t.investmentSection.paragraphs.map((paragraph) => (
+        <p class="text-mute">{paragraph}</p>
+      ))}
+    </div>
+    <ul class="mt-8 grid gap-4 md:grid-cols-3">
+      {t.investmentSection.highlights.map((item) => (
+        <li class="rounded-2xl border border-line bg-ink-2 p-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-mute">{item.label}</p>
+          <p class="mt-3 text-xl font-bold text-paper md:text-2xl">{item.value}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6 font-mono text-xs text-mute">{t.investmentSection.disclaimer}</p>
+  </div>
+</section>
+
+<section id="produk" class="bg-ink-2">
+  <div class="mx-auto max-w-5xl px-4 py-20 sm:px-6 md:py-28">
+    <div class="border-t border-line pt-8">
+      <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-neon">04</p>
       <h2 class="mt-3 text-3xl font-bold tracking-tight text-paper md:text-5xl">
         {t.productsSection.title}
       </h2>
@@ -107,7 +132,7 @@ const nameTail = nameWords.at(-1) ?? '';
     <ul class="mt-10 grid gap-4 md:grid-cols-2">
       {t.productsSection.items.map((item, i) => (
         <li
-          class="flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-2 transition-colors hover:border-neon/60"
+          class="flex flex-col overflow-hidden rounded-2xl border border-line bg-ink transition-colors hover:border-neon/60"
         >
           <div class="relative">
             <img
@@ -139,5 +164,16 @@ const nameTail = nameWords.at(-1) ?? '';
         </li>
       ))}
     </ul>
+    <div class="mt-12 border-t border-line pt-8">
+      <h3 class="text-xl font-bold text-paper md:text-2xl">{t.productsSection.guideTitle}</h3>
+      <ul class="mt-6 grid gap-6 md:grid-cols-3">
+        {t.productsSection.guides.map((guide) => (
+          <li class="border-l-2 border-neon pl-4">
+            <h4 class="font-bold text-paper">{guide.title}</h4>
+            <p class="mt-2 text-mute">{guide.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
