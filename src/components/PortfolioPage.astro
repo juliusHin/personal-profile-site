@@ -152,6 +152,14 @@ const nameTail = nameWords.at(-1) ?? '';
           <div class="flex flex-1 flex-col p-6">
             <h3 class="font-bold text-paper">{item.name}</h3>
             <p class="mt-2 flex-1 text-mute">{item.description}</p>
+            {item.detail && (
+              <a
+                href={item.detail.url}
+                class="mt-4 inline-flex min-h-11 items-center self-start rounded-xl bg-neon px-5 font-semibold text-ink transition-colors hover:bg-neon-hover focus-visible:outline-2 focus-visible:outline-neon"
+              >
+                {item.detail.label}
+              </a>
+            )}
             <a
               href={waLink(item.waMessage)}
               target="_blank"

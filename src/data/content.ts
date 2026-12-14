@@ -25,6 +25,8 @@ export interface ProductItem {
   description: string;
   image: string;
   waMessage: string;
+  // Satu paket supaya tautan tidak pernah tanpa label terjemahan.
+  detail?: { url: string; label: string };
 }
 
 export interface GuideItem {
@@ -155,6 +157,7 @@ export const CONTENT: Record<Lang, Content> = {
           image: '/products/produk-a.svg',
           waMessage:
             'Halo Julius, saya ingin konsultasi ukuran Turbin Ventilator Atap untuk ruangan saya.',
+          detail: { url: '/id/venturox/', label: 'Lihat Spesifikasi & Ukuran' },
         },
         {
           name: 'Perkakas Teknik & Industri (Workshop Tools)',
@@ -268,6 +271,7 @@ export const CONTENT: Record<Lang, Content> = {
           image: '/products/produk-a.svg',
           waMessage:
             'Hi Julius, I would like advice on sizing a Roof Turbine Ventilator for my building.',
+          detail: { url: '/en/venturox/', label: 'View Specs & Sizes' },
         },
         {
           name: 'Workshop & Industrial Hand Tools',
@@ -377,6 +381,7 @@ export const CONTENT: Record<Lang, Content> = {
             '适用于厂房、仓库、汽修车间及住宅屋顶的全天候无动力通风设备。依靠自然风力与室内外温差热压自动旋转，无需消耗任何电力即可持续排出闷热空气与湿气。',
           image: '/products/produk-a.svg',
           waMessage: '您好 Julius，我想咨询厂房或屋顶安装无动力涡轮通风器的尺寸选型。',
+          detail: { url: '/zh/venturox/', label: '查看技术规格与尺寸' },
         },
         {
           name: '工业与维修五金工具（Workshop & Industrial Tools）',

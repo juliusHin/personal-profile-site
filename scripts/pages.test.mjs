@@ -80,3 +80,9 @@ check('tautan eksternal terbuka di tab baru yang aman', () => {
 check('sitemap memuat 3 halaman Venturox', () => {
   assert.equal(count(page('sitemap-0.xml'), '/venturox/'), 3);
 });
+
+check('kartu Turbin Ventilator tertaut ke halaman Venturox', () => {
+  for (const lang of ['id', 'en', 'zh']) {
+    assert.equal(count(page(`${lang}/index.html`), `href="/${lang}/venturox/"`), 1, lang);
+  }
+});
