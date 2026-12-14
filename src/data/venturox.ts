@@ -42,6 +42,7 @@ export interface VenturoxContent {
       capacity: string;
     };
     capacityUnit: string;
+    scrollHint: string;
     componentsNote: string;
   };
   installationSection: {
@@ -67,7 +68,7 @@ export interface VenturoxContent {
 }
 
 export const VENTUROX_CONFIG = {
-  whatsappNumber: '+62 8778 223 8049', // Nomor resmi Venturox dari Company Profile
+  whatsappNumber: '+62 8778 223 8049',
   email: 'samyongstore@gmail.com',
   instagram: '@samyong.store',
   instagramUrl: 'https://www.instagram.com/samyong.store/',
@@ -183,6 +184,7 @@ export const VENTUROX_CONTENT: Record<Lang, VenturoxContent> = {
         capacity: 'Kapasitas Hisap',
       },
       capacityUnit: 'm³/menit',
+      scrollHint: 'Geser tabel ke samping untuk melihat semua kolom.',
       componentsNote: 'Komponen standar: Double Flipper Fan (4/6 pcs), Double Ball Bearing Stainless Steel, & Water Breaker anti-tampias.',
     },
     installationSection: {
@@ -266,6 +268,7 @@ export const VENTUROX_CONTENT: Record<Lang, VenturoxContent> = {
         capacity: 'Exhaust Capacity',
       },
       capacityUnit: 'm³/min',
+      scrollHint: 'Swipe the table sideways to see all columns.',
       componentsNote: 'Standard features: Double Flipper Fan (4/6 pcs), Stainless Steel Double Ball Bearing, & Water Breaker.',
     },
     installationSection: {
@@ -349,6 +352,7 @@ export const VENTUROX_CONTENT: Record<Lang, VenturoxContent> = {
         capacity: '排风量',
       },
       capacityUnit: 'm³/分钟',
+      scrollHint: '左右滑动表格可查看全部列。',
       componentsNote: '标准配置：双层导流叶片（4/6 片）、不锈钢双滚珠轴承及防雨挡水结构（Water Breaker）。',
     },
     installationSection: {

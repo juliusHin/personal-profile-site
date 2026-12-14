@@ -61,7 +61,7 @@ Memastikan seluruh halaman website (Beranda 3 Bahasa dan Halaman Katalog Teknis 
 | **TC-10** | Akses dari Beranda ke Halaman Venturox | Pada bagian Produk di beranda, klik **Lihat Spesifikasi & Ukuran** | Masuk ke halaman `/${lang}/venturox/` sesuai bahasa yang sedang dipilih. | [ ] |
 | **TC-11** | Verifikasi Koreksi Dimensi Tabel Venturox | Periksa tabel spesifikasi teknis V18" hingga V36" di halaman Venturox | Plat dasar **V18"** tertulis **`100 x 86 cm`** dan **V24"** tertulis **`106 x 86 cm`** (bukan 700/706 cm). Seluruh kapasitas hisap sesuai dokumen. | [ ] |
 | **TC-12** | Tampilan Tabel di Layar HP | Buka halaman Venturox pada lebar layar `375px` | Tabel dapat digeser ke samping (*horizontal scroll*) dengan mulus tanpa merusak lebar halaman utama. | [ ] |
-| **TC-13** | Tautan WhatsApp & Kontak Venturox | Klik tombol konsultasi WhatsApp, Email, dan Instagram di halaman Venturox | WhatsApp mengarah ke nomor resmi Venturox (`6281809797981`) dengan pesan sesuai bahasa; Instagram (`@venturox.id`) terbuka di tab baru. | [ ] |
+| **TC-13** | Tautan WhatsApp & Kontak Venturox | Klik tombol konsultasi WhatsApp, Email, dan Instagram di halaman Venturox | WhatsApp mengarah ke nomor pemilik (`6287782238049`) dengan pesan sesuai bahasa; Instagram (`@samyong.store`) terbuka di tab baru. | [ ] |
 | **TC-14** | Blok Panduan Pembeli | Periksa 3 poin panduan pemilihan ukuran turbin dan perkakas di beranda | Ketiga panduan tampil rapi dan mudah dibaca di HP maupun desktop. | [ ] |
 
 ---
@@ -86,3 +86,30 @@ Website dinyatakan **Siap Rilis (Go-Live)** ke domain utama apabila:
 2. Perintah `npm run build` berjalan bersih tanpa peringatan error.
 3. Seluruh aset gambar (`.webp` dan `og-cover.jpg`) telah terpasang di folder `public/` dengan ukuran file ringan (< 200 KB per gambar).
 4. Tautan tujuan akhir (URL Toko Online spesifik dan nomor WhatsApp aktif) telah dikonfirmasi oleh pemilik proyek.
+
+---
+
+## 6. Catatan Pelaksanaan Uji (15 Desember 2026)
+
+Dicatat oleh AI pelaksana. Kolom *Status* di atas tetap diisi pemilik saat UAT; bagian ini hanya mencatat apa yang sudah punya bukti.
+
+**Sudah diuji otomatis** (Chromium headless lewat Playwright, dan `npm test`):
+
+| Uji | Bukti | Hasil |
+| :--- | :--- | :---: |
+| TC-03 | klik `EN` di `/id/venturox/` menuju `/en/venturox/` | Lulus |
+| TC-04 | menu dari `/en/venturox/` menuju `/en/#investasi`; judul bagian 173px dari atas, tinggi header 69px | Lulus |
+| TC-10 | tombol **Lihat Spesifikasi & Ukuran** menuju `/id/venturox/` | Lulus |
+| TC-11 | `npm test`: `100 x 86 cm` muncul 2 kali dan `106 x 86 cm` 1 kali di ketiga bahasa; `700`/`706` tidak ada | Lulus |
+| TC-12 | lebar 375px: lebar halaman tetap 375px, tabel bergeser di dalam wadahnya, petunjuk geser tampil | Lulus |
+| TC-13 | bentuk tautan saja: WhatsApp membuka tab baru dengan pesan sesuai bahasa, Instagram membuka tab baru | Sebagian |
+| NFR-01 | `npm run build` dan `npm run check`: 0 error | Lulus |
+| NFR-03 | `npm test`: `hreflang` `id`, `en`, `zh`, dan `x-default` lengkap di beranda dan halaman Venturox | Lulus |
+| NFR-04 | `npm test`: sitemap memuat 3 rute `/venturox/` | Lulus |
+
+**Belum diuji** (menunggu pemilik atau perangkat lain):
+
+* TC-01, TC-02, TC-05, TC-06, TC-07, TC-08, TC-09, TC-14.
+* TC-13 bagian membuka WhatsApp dan Instagram sungguhan di perangkat asli.
+* NFR-02 (Lighthouse), NFR-05 (kartu pratinjau tautan), NFR-06 (aksara Mandarin di berbagai perangkat).
+* Browser selain Chromium (Safari, Firefox).

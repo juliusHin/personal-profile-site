@@ -96,3 +96,12 @@ check('tautan WhatsApp memakai nomor angka saja (format wa.me)', () => {
     }
   }
 });
+
+check('tabel spesifikasi bisa dijangkau keyboard & punya petunjuk geser di HP', () => {
+  const hints = { id: 'Geser tabel ke samping', en: 'Swipe the table sideways', zh: '左右滑动表格' };
+  for (const lang of ['id', 'en', 'zh']) {
+    const venturox = page(`${lang}/venturox/index.html`);
+    assert.match(venturox, /role="region" aria-label="[^"]*" tabindex="0"/, `${lang}: wadah tabel bisa difokus`);
+    assert.ok(venturox.includes(hints[lang]), `${lang}: petunjuk geser tabel`);
+  }
+});

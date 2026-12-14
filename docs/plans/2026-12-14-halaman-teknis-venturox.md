@@ -313,4 +313,4 @@ git commit -m "docs: rencana halaman Venturox, panduan teknis & test plan (Close
 * `ARCHITECTURE.md` belum memuat `src/data/venturox.ts`, rute `/venturox/`, dan prop `pageSlug`/`customSeo`.
 * `waLink` membuang karakter bukan-angka dari nomor WhatsApp (boleh ditulis `+62 8778 223 8049`). Footer masih memakai `GLOBAL_CONFIG.whatsappNumber` apa adanya, jadi nomor di sana wajib tanpa `+` atau spasi.
 * Tautan footer (LinkedIn, WhatsApp, Toko Online) tingginya 24px. Kode lama, tidak disentuh; tombol dan tautan baru memakai 44px.
-* Tabel di HP bisa digeser, tetapi tidak ada petunjuk visual bahwa tabel dapat digeser.
+* Petunjuk geser tabel memakai satu titik henti (768px). Pada lebar sekitar 701–767px tabel sebenarnya sudah muat, tetapi petunjuknya masih tampil.
