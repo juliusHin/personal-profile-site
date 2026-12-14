@@ -8,9 +8,9 @@ export const GLOBAL_CONFIG = {
   location: 'Tangerang, ID',
   profileImage: '/photo-profile.webp',
   linkedinUrl: 'https://www.linkedin.com/in/julius-tanuwijaya/',
-  email: 'julius.tanuwijaya@gmail.com',
+  email: 'juliustanuwijaya.indonesian@gmail.com',
   whatsappNumber: '6287782238049',
-  onlineStoreUrl: 'https://shopee.co.id/juliustanuwijaya',
+  onlineStoreUrl: 'https://shopee.co.id/samyong.store',
 };
 
 export interface ServiceItem {
