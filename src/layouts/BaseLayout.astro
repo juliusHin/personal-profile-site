@@ -4,11 +4,15 @@ import { GLOBAL_CONFIG, CONTENT, LANGS, type Lang } from '../data/content';
 
 interface Props {
   lang: Lang;
+  pageSlug?: string; // nama sub-halaman tanpa garis miring, mis. 'venturox'; kosong di beranda
+  customSeo?: { title: string; description: string };
 }
 
-const { lang } = Astro.props;
-const t = CONTENT[lang];
-const langPath = (l: Lang) => `/${l}/`;
+const { lang, pageSlug = '', customSeo } = Astro.props;
+const base = CONTENT[lang];
+const slug = pageSlug ? `${pageSlug}/` : '';
+const t = { ...base, seo: { ...base.seo, ...customSeo } };
+const langPath = (l: Lang) => `/${l}/${slug}`;
 const absUrl = (path: string) => new URL(path, Astro.site);
 ---
 <!doctype html>
@@ -31,7 +35,7 @@ const absUrl = (path: string) => new URL(path, Astro.site);
     <link rel="canonical" href={absUrl(Astro.url.pathname)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={absUrl(langPath(l))} />)}
-    <link rel="alternate" hreflang="x-default" href={absUrl('/id/')} />
+    <link rel="alternate" hreflang="x-default" href={absUrl(langPath('id'))} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={absUrl(Astro.url.pathname)} />
     <meta property="og:title" content={t.seo.title} />

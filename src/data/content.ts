@@ -416,5 +416,5 @@ export const CONTENT: Record<Lang, Content> = {
   },
 };
 
-export const waLink = (message: string) =>
-  `https://wa.me/${GLOBAL_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export const waLink = (message: string, number = GLOBAL_CONFIG.whatsappNumber) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(message)}`;

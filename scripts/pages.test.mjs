@@ -34,3 +34,49 @@ for (const lang of ['id', 'en', 'zh']) {
     assert.match(home, /hreflang="x-default" href="[^"]*\/id\/"/);
   });
 }
+
+// Halaman Venturox: pengalih bahasa, SEO, dan tabel spesifikasi.
+for (const lang of ['id', 'en', 'zh']) {
+  const venturox = page(`${lang}/venturox/index.html`);
+  check(`halaman Venturox /${lang}/venturox/`, () => {
+    for (const l of ['id', 'en', 'zh']) {
+      assert.ok(venturox.includes(`href="/${l}/venturox/"`), `tombol ${l} harus tetap di halaman Venturox`);
+      assert.match(venturox, new RegExp(`hreflang="${l}" href="[^"]*/${l}/venturox/"`));
+    }
+    assert.match(venturox, /hreflang="x-default" href="[^"]*\/id\/venturox\/"/);
+    assert.notEqual(title(venturox), title(page(`${lang}/index.html`)), 'judul harus khusus halaman');
+    assert.match(venturox, /<meta name="description" content="[^"]*Venturox/);
+    assert.equal(count(venturox, 'scope="col"'), 6, 'kepala kolom tabel');
+    assert.equal(count(venturox, 'scope="row"'), 5, 'satu baris per model');
+  });
+}
+
+check('plat dasar V18"/V24" & kapasitas hisap per bahasa', () => {
+  for (const lang of ['id', 'en', 'zh']) {
+    const venturox = page(`${lang}/venturox/index.html`);
+    assert.equal(count(venturox, '100 x 86 cm'), 2, `${lang}: V18" dan V20"`);
+    assert.equal(count(venturox, '106 x 86 cm'), 1, `${lang}: V24"`);
+    assert.equal(count(venturox, '700 x 86'), 0, `${lang}: salah ketik PDF`);
+    assert.equal(count(venturox, '706 x 86'), 0, `${lang}: salah ketik PDF`);
+  }
+  assert.ok(page('id/venturox/index.html').includes('42,4 m³/menit'));
+  assert.ok(page('id/venturox/index.html').includes('169,56 m³/menit'));
+  assert.ok(page('en/venturox/index.html').includes('42.4 m³/min'));
+  assert.ok(page('zh/venturox/index.html').includes('42.4 m³/分钟'));
+  assert.equal(count(page('en/venturox/index.html'), 'menit'), 0, 'teks Indonesia di halaman EN');
+  assert.equal(count(page('zh/venturox/index.html'), 'menit'), 0, 'teks Indonesia di halaman 中文');
+});
+
+check('tautan eksternal terbuka di tab baru yang aman', () => {
+  for (const path of ['id', 'en', 'zh'].flatMap((l) => [`${l}/index.html`, `${l}/venturox/index.html`])) {
+    const external = [...page(path).matchAll(/<a\b[^>]*>/g)].map((m) => m[0]).filter((a) => /href="https?:/.test(a));
+    assert.ok(external.length > 0, path);
+    for (const a of external) {
+      assert.ok(a.includes('target="_blank"') && a.includes('rel="noopener noreferrer"'), `${path}: ${a}`);
+    }
+  }
+});
+
+check('sitemap memuat 3 halaman Venturox', () => {
+  assert.equal(count(page('sitemap-0.xml'), '/venturox/'), 3);
+});

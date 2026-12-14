@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LANGS, waLink, type Lang } from '../../data/content';
+import { VENTUROX_CONFIG, VENTUROX_CONTENT, VENTUROX_CUSTOMERS, VENTUROX_SPECS } from '../../data/venturox';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const v = VENTUROX_CONTENT[lang];
+const waUrl = waLink(v.contactSection.waMessage, VENTUROX_CONFIG.whatsappNumber);
+
+// Kelas yang dipakai berulang (gaya sama dengan PortfolioPage).
+const wrap = 'mx-auto max-w-5xl px-4 py-20 sm:px-6 md:py-28';
+const eyebrow = 'font-mono text-xs font-medium uppercase tracking-[0.2em] text-neon';
+const h2 = 'mt-3 text-3xl font-bold tracking-tight text-paper md:text-5xl';
+const ctaSolid =
+  'inline-flex min-h-11 items-center rounded-xl bg-neon px-6 font-semibold text-ink transition-colors hover:bg-neon-hover focus-visible:outline-2 focus-visible:outline-neon';
+const focus = 'focus-visible:outline-2 focus-visible:outline-neon';
+const th = 'px-4 py-4';
+const td = 'whitespace-nowrap px-4 py-4 text-mute';
+const dt = 'font-mono text-xs uppercase tracking-widest text-neon';
+const link = `text-paper underline underline-offset-4 transition-colors hover:text-neon ${focus}`;
+---
+
+<BaseLayout lang={lang} pageSlug="venturox" customSeo={v.seo}>
+  <section class="bg-ink">
+    <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20">
+      <a
+        href={`/${lang}/#produk`}
+        class={`inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-widest text-mute transition-colors hover:text-neon ${focus}`}
+      >
+        {v.backToHome}
+      </a>
+      <p class={`mt-8 ${eyebrow}`}>{v.badge}</p>
+      <h1
+        class="mt-4 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-paper sm:text-5xl md:text-6xl"
+      >
+        {v.headline}
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg font-medium text-paper">{v.subheadline}</p>
+      <p class="mt-4 max-w-3xl text-mute">{v.originStory}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={waUrl} target="_blank" rel="noopener noreferrer" class={ctaSolid}>
+          {v.primaryCta}
+        </a>
+        <a
+          href="#spesifikasi"
+          class={`inline-flex min-h-11 items-center rounded-xl border border-line px-6 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-neon/60 hover:text-neon ${focus}`}
+        >
+          {v.secondaryCta}
+        </a>
+      </div>
+      <ul class="mt-12 grid gap-4 md:grid-cols-3">
+        {v.highlights.map((item) => (
+          <li class="rounded-2xl border border-line bg-ink-2 p-6">
+            <h2 class="text-xl font-bold text-paper">{item.title}</h2>
+            <p class="mt-3 text-mute">{item.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-ink-2">
+    <div class={wrap}>
+      <div class="border-t border-line pt-8">
+        <p class={eyebrow}>02</p>
+        <h2 class={h2}>{v.howItWorks.title}</h2>
+      </div>
+      <div class="mt-10 grid items-center gap-8 lg:grid-cols-2">
+        <p class="text-mute">{v.howItWorks.description}</p>
+        <figure class="overflow-hidden rounded-2xl border border-line bg-ink">
+          <img
+            src={VENTUROX_CONFIG.diagramImage}
+            alt={v.howItWorks.title}
+            width="800"
+            height="600"
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          />
+          <figcaption class="border-t border-line px-4 py-3 font-mono text-xs text-mute">
+            {v.howItWorks.imageCaption}
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="spesifikasi" class="bg-ink">
+    <div class={wrap}>
+      <div class="border-t border-line pt-8">
+        <p class={eyebrow}>03</p>
+        <h2 class={h2}>{v.specsSection.title}</h2>
+        <p class="mt-3 max-w-3xl text-mute">{v.specsSection.subtitle}</p>
+      </div>
+      <div class="mt-10 overflow-x-auto rounded-2xl border border-line bg-ink-2">
+        <table class="w-full text-left text-sm">
+          <thead class="font-mono text-xs uppercase tracking-widest text-mute">
+            <tr>
+              <th scope="col" class={th}>{v.specsSection.headers.model}</th>
+              <th scope="col" class={th}>{v.specsSection.headers.diameter}</th>
+              <th scope="col" class={th}>{v.specsSection.headers.base}</th>
+              <th scope="col" class={th}>{v.specsSection.headers.height}</th>
+              <th scope="col" class={th}>{v.specsSection.headers.plate}</th>
+              <th scope="col" class={th}>{v.specsSection.headers.capacity}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {VENTUROX_SPECS.map((spec) => (
+              <tr>
+                <th scope="row" class="whitespace-nowrap px-4 py-4 text-left font-bold text-paper">
+                  {spec.model}
+                </th>
+                <td class={td}>{spec.outerDiameterCm}</td>
+                <td class={td}>{spec.baseDimensionCm}</td>
+                <td class={td}>{spec.totalHeightCm}</td>
+                <td class={td}>{spec.basePlateCm}</td>
+                <td class="whitespace-nowrap px-4 py-4 font-medium text-paper">
+                  {spec.suctionCapacity.toLocaleString(lang)} {v.specsSection.capacityUnit}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 font-mono text-xs text-mute">{v.specsSection.componentsNote}</p>
+    </div>
+  </section>
+
+  <section class="bg-ink-2">
+    <div class={wrap}>
+      <div class="border-t border-line pt-8">
+        <p class={eyebrow}>04</p>
+        <h2 class={h2}>{v.installationSection.title}</h2>
+        <p class="mt-3 max-w-3xl text-mute">{v.installationSection.subtitle}</p>
+      </div>
+      <ol class="mt-10 grid gap-4 md:grid-cols-3">
+        {v.installationSection.steps.map((step) => (
+          <li class="rounded-2xl border border-line bg-ink p-6">
+            <p class={dt}>{step.tag}</p>
+            <h3 class="mt-3 text-xl font-bold text-paper">{step.title}</h3>
+            <p class="mt-3 text-mute">{step.detail}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-ink">
+    <div class={wrap}>
+      <div class="grid gap-10 lg:grid-cols-5 lg:gap-8">
+        <div class="lg:col-span-3">
+          <div class="border-t border-line pt-8">
+            <p class={eyebrow}>05</p>
+            <h2 class={h2}>{v.customersSection.title}</h2>
+            <p class="mt-3 text-mute">{v.customersSection.subtitle}</p>
+          </div>
+          <ul class="mt-8 flex flex-wrap gap-2">
+            {VENTUROX_CUSTOMERS.map((customer) => (
+              <li class="rounded-xl border border-line bg-ink-2 px-3 py-2 font-mono text-xs text-paper">
+                {customer}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-neon/60 bg-ink-2 p-6 sm:p-8 lg:col-span-2">
+          <h2 class="text-xl font-bold text-paper md:text-2xl">{v.contactSection.title}</h2>
+          <dl class="mt-6 space-y-5 text-sm">
+            <div>
+              <dt class={dt}>{v.contactSection.headOfficeLabel}</dt>
+              <dd class="mt-2 text-mute">{VENTUROX_CONFIG.headOffice}</dd>
+            </div>
+            <div>
+              <dt class={dt}>{v.contactSection.workshopLabel}</dt>
+              <dd class="mt-2 text-mute">{VENTUROX_CONFIG.workshop}</dd>
+            </div>
+            <div>
+              <dt class={dt}>Email</dt>
+              <dd class="mt-2">
+                <a href={`mailto:${VENTUROX_CONFIG.email}`} class={link}>
+                  {VENTUROX_CONFIG.email}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class={dt}>Instagram</dt>
+              <dd class="mt-2">
+                <a href={VENTUROX_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer" class={link}>
+                  {VENTUROX_CONFIG.instagram}
+                </a>
+              </dd>
+            </div>
+          </dl>
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={`${ctaSolid} mt-8 w-full justify-center text-center`}
+          >
+            {v.contactSection.ctaButton}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
