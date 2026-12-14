@@ -67,10 +67,10 @@ export interface VenturoxContent {
 }
 
 export const VENTUROX_CONFIG = {
-  whatsappNumber: '6281809797981', // Nomor resmi Venturox dari Company Profile
-  email: 'venturox.id@gmail.com',
-  instagram: '@venturox.id',
-  instagramUrl: 'https://instagram.com/venturox.id',
+  whatsappNumber: '+62 8778 223 8049', // Nomor resmi Venturox dari Company Profile
+  email: 'samyongstore@gmail.com',
+  instagram: '@samyong.store',
+  instagramUrl: 'https://www.instagram.com/samyong.store/',
   headOffice: 'Westpoint, Jl. Daan Mogot, Gg. Macan, Kedoya, Jakarta Barat',
   workshop: 'KP Jl. Cibolerang, RT.1/RW.1, Rahayu, Kec. Margaasih, Kab. Bandung, Jawa Barat 40218',
   // shortcut: diagram masih placeholder SVG — ganti gambar teknik asli (WebP) dari company profile saat tersedia (issue #7)
