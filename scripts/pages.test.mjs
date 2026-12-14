@@ -86,3 +86,13 @@ check('kartu Turbin Ventilator tertaut ke halaman Venturox', () => {
     assert.equal(count(page(`${lang}/index.html`), `href="/${lang}/venturox/"`), 1, lang);
   }
 });
+
+check('tautan WhatsApp memakai nomor angka saja (format wa.me)', () => {
+  for (const path of ['id', 'en', 'zh'].flatMap((l) => [`${l}/index.html`, `${l}/venturox/index.html`])) {
+    const links = page(path).match(/https:\/\/wa\.me\/[^"]*/g) ?? [];
+    assert.ok(links.length > 0, path);
+    for (const href of links) {
+      assert.match(href, /^https:\/\/wa\.me\/\d+(\?|$)/, `${path}: ${href}`);
+    }
+  }
+});

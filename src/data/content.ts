@@ -421,5 +421,6 @@ export const CONTENT: Record<Lang, Content> = {
   },
 };
 
+// Nomor boleh ditulis manusiawi ('+62 8778 223 8049'): wa.me hanya menerima angka.
 export const waLink = (message: string, number = GLOBAL_CONFIG.whatsappNumber) =>
-  `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  `https://wa.me/${number.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
