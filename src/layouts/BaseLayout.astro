@@ -49,20 +49,20 @@ const absUrl = (path: string) => new URL(path, Astro.site);
       <div
         class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3 sm:px-6"
       >
-        <a href="#profil" class="text-base font-bold tracking-tight">
+        <a href={`/${lang}/#profil`} class="text-base font-bold tracking-tight">
           {GLOBAL_CONFIG.ownerName}
         </a>
         <nav class="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs uppercase tracking-widest">
-          <a class="py-2 text-mute transition-colors hover:text-neon" href="#profil">
+          <a class="py-2 text-mute transition-colors hover:text-neon" href={`/${lang}/#profil`}>
             {t.nav.profile}
           </a>
-          <a class="py-2 text-mute transition-colors hover:text-neon" href="#jasa">
+          <a class="py-2 text-mute transition-colors hover:text-neon" href={`/${lang}/#jasa`}>
             {t.nav.services}
           </a>
-          <a class="py-2 text-mute transition-colors hover:text-neon" href="#investasi">
+          <a class="py-2 text-mute transition-colors hover:text-neon" href={`/${lang}/#investasi`}>
             {t.nav.investment}
           </a>
-          <a class="py-2 text-mute transition-colors hover:text-neon" href="#produk">
+          <a class="py-2 text-mute transition-colors hover:text-neon" href={`/${lang}/#produk`}>
             {t.nav.products}
           </a>
         </nav>

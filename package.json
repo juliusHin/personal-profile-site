@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node scripts/theme.test.mjs",
+    "test": "node scripts/theme.test.mjs && npm run build && node scripts/pages.test.mjs",
     "check": "astro check"
   },
   "dependencies": {
